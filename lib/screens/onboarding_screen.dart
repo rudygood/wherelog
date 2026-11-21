@@ -246,7 +246,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       const _AddStoragePage(),
                       const _ContentPage(
                         visual: DetailChips(),
-                        visualTopPad: 24,
                         title: 'ADD USEFUL ITEM DETAILS\nCREATE AN INVENTORY REPORT',
                         body: 'The optional details can be useful especially those that allow you to generate a Personal Inventory Report for insurance purpose. See the menu.',
                         title2: 'MAINTAIN YOUR LOCATION OPTIONS',
@@ -474,20 +473,22 @@ class _TabsPage extends StatelessWidget {
           child: Container(
             width: double.infinity,
             color: _kScaffold,
-            child: Center(
-              child: Padding(
-                padding:
-                    EdgeInsets.symmetric(horizontal: _contentHPad(context)),
-                child: const _MockFrame(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      MainHeaderMock(),
-                      TabBarMock(),
-                    ],
+            child: Column(
+              children: [
+                Padding(
+                  padding:
+                      EdgeInsets.symmetric(horizontal: _contentHPad(context)),
+                  child: const _MockFrame(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        MainHeaderMock(),
+                        TabBarMock(),
+                      ],
+                    ),
                   ),
                 ),
-              ),
+              ],
             ),
           ),
         ),
@@ -600,12 +601,14 @@ class _AddStoragePage extends StatelessWidget {
           child: Container(
             width: double.infinity,
             color: AppColors.white,
-            child: Center(
-              child: Padding(
-                padding:
-                    EdgeInsets.symmetric(horizontal: _contentHPad(context)),
-                child: const _MockFrame(child: AddFormMock()),
-              ),
+            child: Column(
+              children: [
+                Padding(
+                  padding:
+                      EdgeInsets.symmetric(horizontal: _contentHPad(context)),
+                  child: const _MockFrame(child: AddFormMock()),
+                ),
+              ],
             ),
           ),
         ),
@@ -857,12 +860,14 @@ class _ContentPage extends StatelessWidget {
           child: Container(
             width: double.infinity,
             color: AppColors.white,
-            child: Center(
-              child: Padding(
-                padding: EdgeInsets.fromLTRB(
-                    _contentHPad(context), visualTopPad, _contentHPad(context), 0),
-                child: _MockFrame(child: visual),
-              ),
+            child: Column(
+              children: [
+                Padding(
+                  padding: EdgeInsets.fromLTRB(
+                      _contentHPad(context), visualTopPad, _contentHPad(context), 0),
+                  child: _MockFrame(child: visual),
+                ),
+              ],
             ),
           ),
         ),
@@ -1212,12 +1217,14 @@ class _PoiPage extends StatelessWidget {
           child: Container(
             width: double.infinity,
             color: AppColors.white,
-            child: Center(
-              child: Padding(
-                padding:
-                    EdgeInsets.symmetric(horizontal: _contentHPad(context)),
-                child: const _MockFrame(child: PoiAddMock()),
-              ),
+            child: Column(
+              children: [
+                Padding(
+                  padding:
+                      EdgeInsets.symmetric(horizontal: _contentHPad(context)),
+                  child: const _MockFrame(child: PoiAddMock()),
+                ),
+              ],
             ),
           ),
         ),
@@ -1811,7 +1818,7 @@ class _FindPage extends StatelessWidget {
         Container(
           width: double.infinity,
           color: AppColors.white,
-          padding: const EdgeInsets.only(top: 24, bottom: 24),
+          padding: const EdgeInsets.only(bottom: 24),
           child: Padding(
             padding:
                 EdgeInsets.symmetric(horizontal: _contentHPad(context)),
