@@ -99,6 +99,35 @@ const _kTaglineGrey = Color(0xFF6B6B6B);
 double _contentHPad(BuildContext context) =>
     MediaQuery.of(context).size.width < 600 ? 6.0 : 32.0;
 
+/// A 2px blue frame around a tour page's app excerpt, with 4px of
+/// padding inside the border so the mockup's content does not crowd
+/// it. It makes the excerpt read as a little screen from the app
+/// itself, so a new person can tell it is a snippet, not part of the
+/// text. The top border (build 79) is the 2px divider under the
+/// white top; it completes the frame on pages 2-7. Blue, not red:
+/// red is the app's alert colour and would read as a warning.
+class _MockFrame extends StatelessWidget {
+  const _MockFrame({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: const BoxDecoration(
+        border: Border(
+          top: BorderSide(color: AppColors.logoBlue, width: 2),
+          left: BorderSide(color: AppColors.logoBlue, width: 2),
+          right: BorderSide(color: AppColors.logoBlue, width: 2),
+          bottom: BorderSide(color: AppColors.logoBlue, width: 2),
+        ),
+      ),
+      padding: const EdgeInsets.all(4),
+      child: child,
+    );
+  }
+}
+
 class _OnboardingScreenState extends State<OnboardingScreen> {
   final PageController _controller = PageController();
   int _page = 0;
@@ -169,12 +198,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     widget.onDone();
   }
 
-  /// Compact white text button for the band's second row.
+  /// Compact text button for the band's second row (blue on the
+  /// white band, build 79).
   Widget _bandTextButton(String label, VoidCallback onPressed) {
     return TextButton(
       onPressed: onPressed,
       style: TextButton.styleFrom(
-        foregroundColor: AppColors.white,
+        foregroundColor: AppColors.logoBlue,
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
         minimumSize: const Size(0, 20),
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -194,8 +224,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final bottomPad = MediaQuery.of(context).padding.bottom - 10;
     final bottomPadding = bottomPad < 0 ? 0.0 : bottomPad;
     return Scaffold(
-      // The blue band at the bottom, behind the dots and the button.
-      backgroundColor: AppColors.logoBlue,
+      // White since build 79: the blue band is gone (the big blue
+      // felt less sophisticated). The band sits on white now, with
+      // a 2px blue divider above it and blue controls.
+      backgroundColor: AppColors.white,
       body: SafeArea(
         // No bottom inset here: the band carries its own bottom
         // clearance (above), 10px less than the system inset.
@@ -226,7 +258,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     ],
                   ),
                 ),
-                // Two rows on the blue band: Back | dots | Next, then
+                // 2px blue divider above the white band (build 79):
+                // the blue is now only this line and the small
+                // controls, not a big field.
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                      horizontal: _contentHPad(context)),
+                  child: Container(
+                    width: double.infinity,
+                    height: 2,
+                    color: AppColors.logoBlue,
+                  ),
+                ),
+                // Two rows on the band: Back | dots | Next, then
                 // a single Skip intro (first run) or Close (replay).
                 // Leaving by any of them asks whether to show the
                 // intro again. Next is a plain
@@ -245,8 +289,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           TextButton(
                             onPressed: _page > 0 ? _back : null,
                             style: TextButton.styleFrom(
-                              foregroundColor: AppColors.white,
-                              disabledForegroundColor: AppColors.whiteDim,
+                              foregroundColor: AppColors.logoBlue,
+                              disabledForegroundColor: _kTaglineGrey,
                               minimumSize: const Size(0, 28),
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 8, vertical: 0),
@@ -269,8 +313,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                   height: 8,
                                   decoration: BoxDecoration(
                                     color: active
-                                        ? AppColors.white
-                                        : AppColors.whiteDim,
+                                        ? AppColors.logoBlue
+                                        : _kLine,
                                     borderRadius: BorderRadius.circular(4),
                                   ),
                                 );
@@ -280,7 +324,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           TextButton(
                             onPressed: _next,
                             style: TextButton.styleFrom(
-                              foregroundColor: AppColors.white,
+                              foregroundColor: AppColors.logoBlue,
                               minimumSize: const Size(0, 28),
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 8, vertical: 0),
@@ -430,12 +474,20 @@ class _TabsPage extends StatelessWidget {
           child: Container(
             width: double.infinity,
             color: _kScaffold,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                MainHeaderMock(),
-                TabBarMock(),
-              ],
+            child: Center(
+              child: Padding(
+                padding:
+                    EdgeInsets.symmetric(horizontal: _contentHPad(context)),
+                child: const _MockFrame(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      MainHeaderMock(),
+                      TabBarMock(),
+                    ],
+                  ),
+                ),
+              ),
             ),
           ),
         ),
@@ -552,7 +604,7 @@ class _AddStoragePage extends StatelessWidget {
               child: Padding(
                 padding:
                     EdgeInsets.symmetric(horizontal: _contentHPad(context)),
-                child: const AddFormMock(),
+                child: const _MockFrame(child: AddFormMock()),
               ),
             ),
           ),
@@ -809,7 +861,7 @@ class _ContentPage extends StatelessWidget {
               child: Padding(
                 padding: EdgeInsets.fromLTRB(
                     _contentHPad(context), visualTopPad, _contentHPad(context), 0),
-                child: visual,
+                child: _MockFrame(child: visual),
               ),
             ),
           ),
@@ -1164,7 +1216,7 @@ class _PoiPage extends StatelessWidget {
               child: Padding(
                 padding:
                     EdgeInsets.symmetric(horizontal: _contentHPad(context)),
-                child: const PoiAddMock(),
+                child: const _MockFrame(child: PoiAddMock()),
               ),
             ),
           ),
@@ -1763,12 +1815,14 @@ class _FindPage extends StatelessWidget {
           child: Padding(
             padding:
                 EdgeInsets.symmetric(horizontal: _contentHPad(context)),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: const [
-                SearchMock(),
-                PoiTopBarMock(),
-              ],
+            child: const _MockFrame(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  SearchMock(),
+                  PoiTopBarMock(),
+                ],
+              ),
             ),
           ),
         ),
@@ -1849,7 +1903,10 @@ class _DataPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        const ExportImportMock(),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: _contentHPad(context)),
+          child: const _MockFrame(child: ExportImportMock()),
+        ),
         Expanded(
           child: Container(
             width: double.infinity,
