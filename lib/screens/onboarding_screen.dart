@@ -474,6 +474,7 @@ class _TabsPage extends StatelessWidget {
             width: double.infinity,
             color: _kScaffold,
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Padding(
                   padding:
@@ -602,6 +603,7 @@ class _AddStoragePage extends StatelessWidget {
             width: double.infinity,
             color: AppColors.white,
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Padding(
                   padding:
@@ -861,6 +863,7 @@ class _ContentPage extends StatelessWidget {
             width: double.infinity,
             color: AppColors.white,
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Padding(
                   padding: EdgeInsets.fromLTRB(
@@ -1218,6 +1221,7 @@ class _PoiPage extends StatelessWidget {
             width: double.infinity,
             color: AppColors.white,
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Padding(
                   padding:
