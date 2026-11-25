@@ -468,29 +468,26 @@ class _TabsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Expanded(
-          flex: 5,
-          child: Container(
-            width: double.infinity,
-            color: _kScaffold,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Padding(
-                  padding:
-                      EdgeInsets.symmetric(horizontal: _contentHPad(context)),
-                  child: const _MockFrame(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        MainHeaderMock(),
-                        TabBarMock(),
-                      ],
-                    ),
+        Container(
+          width: double.infinity,
+          color: _kScaffold,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding:
+                    EdgeInsets.symmetric(horizontal: _contentHPad(context)),
+                child: const _MockFrame(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      MainHeaderMock(),
+                      TabBarMock(),
+                    ],
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
         Expanded(
@@ -504,6 +501,7 @@ class _TabsPage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  const SizedBox(height: 12),
                   // Centered on the page: this column is left-aligned
                   // for the sections, so the heading needs its own
                   // centering, or it hugs the left edge.
@@ -597,21 +595,18 @@ class _AddStoragePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Expanded(
-          flex: 4,
-          child: Container(
-            width: double.infinity,
-            color: AppColors.white,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Padding(
-                  padding:
-                      EdgeInsets.symmetric(horizontal: _contentHPad(context)),
-                  child: const _MockFrame(child: AddFormMock()),
-                ),
-              ],
-            ),
+        Container(
+          width: double.infinity,
+          color: AppColors.white,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding:
+                    EdgeInsets.symmetric(horizontal: _contentHPad(context)),
+                child: const _MockFrame(child: AddFormMock()),
+              ),
+            ],
           ),
         ),
         Expanded(
@@ -840,7 +835,6 @@ class _ContentPage extends StatelessWidget {
     this.title2,
     this.body2,
     this.visualTopPad = 0,
-    this.flexTop = 3,
     this.flexBottom = 7,
   });
 
@@ -850,28 +844,24 @@ class _ContentPage extends StatelessWidget {
   final String? title2;
   final String? body2;
   final double visualTopPad;
-  final int flexTop;
   final int flexBottom;
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Expanded(
-          flex: flexTop,
-          child: Container(
-            width: double.infinity,
-            color: AppColors.white,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Padding(
-                  padding: EdgeInsets.fromLTRB(
-                      _contentHPad(context), visualTopPad, _contentHPad(context), 0),
-                  child: _MockFrame(child: visual),
-                ),
-              ],
-            ),
+        Container(
+          width: double.infinity,
+          color: AppColors.white,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: EdgeInsets.fromLTRB(
+                    _contentHPad(context), visualTopPad, _contentHPad(context), 0),
+                child: _MockFrame(child: visual),
+              ),
+            ],
           ),
         ),
         Expanded(
@@ -885,6 +875,7 @@ class _ContentPage extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
+                  const SizedBox(height: 12),
                   Text(
                     title,
                     textAlign: TextAlign.center,
@@ -1215,21 +1206,18 @@ class _PoiPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Expanded(
-          flex: 4,
-          child: Container(
-            width: double.infinity,
-            color: AppColors.white,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Padding(
-                  padding:
-                      EdgeInsets.symmetric(horizontal: _contentHPad(context)),
-                  child: const _MockFrame(child: PoiAddMock()),
-                ),
-              ],
-            ),
+        Container(
+          width: double.infinity,
+          color: AppColors.white,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding:
+                    EdgeInsets.symmetric(horizontal: _contentHPad(context)),
+                child: const _MockFrame(child: PoiAddMock()),
+              ),
+            ],
           ),
         ),
         Expanded(
@@ -1244,6 +1232,7 @@ class _PoiPage extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    const SizedBox(height: 12),
                     const Center(
                       child: Text(
                         'LOG PLACES OF INTEREST (POI)\nRETURN TO THEM ANYTIME',
@@ -1822,7 +1811,7 @@ class _FindPage extends StatelessWidget {
         Container(
           width: double.infinity,
           color: AppColors.white,
-          padding: const EdgeInsets.only(bottom: 24),
+          padding: const EdgeInsets.only(bottom: 12),
           child: Padding(
             padding:
                 EdgeInsets.symmetric(horizontal: _contentHPad(context)),

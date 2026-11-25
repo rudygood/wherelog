@@ -71,10 +71,8 @@ class ContactSupportScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Contact / Support', style: AppText.dialogTitle),
-            const SizedBox(height: 4),
             Text(
-              'Questions, feedback, or a problem to report — we would like to hear it.',
+              'If you have questions, feedback, or a problem to report — we would like to hear it.',
               style: AppText.dialog,
             ),
             const SizedBox(height: 20),
@@ -98,17 +96,16 @@ class ContactSupportScreen extends StatelessWidget {
               child: ElevatedButton(
                 style: AppButton.primary,
                 onPressed: () => _emailSupport(context),
-                child: Text('Email Support', style: AppText.buttonPrimary),
+                child: Text('Compose/Send Email', style: AppText.buttonPrimary),
               ),
             ),
             const SizedBox(height: 20),
-            Text('WHAT HELPS', style: AppText.dialogSection),
+            Text('Things to include:', style: AppText.dialogSection),
             const SizedBox(height: 4),
-            Text(
-              'What you were doing, what happened, and what you expected. '
-              'The app version is already in the email — that is usually the first thing asked for.',
-              style: AppText.dialog,
-            ),
+            Text('• What you were doing.', style: AppText.dialog),
+            Text('• What happened.', style: AppText.dialog),
+            Text('• What you expected.', style: AppText.dialog),
+            Text('• App version (automatic)', style: AppText.dialog),
             const SizedBox(height: 20),
             Text('PRIVACY', style: AppText.dialogSection),
             const SizedBox(height: 4),
