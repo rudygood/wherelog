@@ -540,21 +540,25 @@ class _EntryEditDialogState extends State<_EntryEditDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       title: Text(widget.title),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          TextField(
-            controller: _ctrl,
-            textCapitalization: TextCapitalization.words,
-            autofocus: true,
-            decoration: widget.fieldDecoration,
-            style: AppText.input,
-            onSubmitted: (v) => Navigator.pop(context, (delete: false, name: v)),
-          ),
-          if (!widget.canDelete)
-            Padding(padding: const EdgeInsets.only(top: 10), child: Text('Delete is unavailable: ${widget.why}.', style: AppText.dialog)),
-        ],
+      scrollable: true,
+      content: SizedBox(
+        width: double.maxFinite,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            TextField(
+              controller: _ctrl,
+              textCapitalization: TextCapitalization.words,
+              autofocus: true,
+              decoration: widget.fieldDecoration,
+              style: AppText.input,
+              onSubmitted: (v) => Navigator.pop(context, (delete: false, name: v)),
+            ),
+            if (!widget.canDelete)
+              Padding(padding: const EdgeInsets.only(top: 10), child: Text('Delete is unavailable: ${widget.why}.', style: AppText.dialog)),
+          ],
+        ),
       ),
       actions: [
         ElevatedButton(
