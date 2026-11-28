@@ -110,15 +110,20 @@ class ContactSupportScreen extends StatelessWidget {
                 ),
               ),
               Positioned(
-                left: 36,
-                right: 36,
+                left: constraints.maxWidth > 300 ? 36 : 12,
+                right: constraints.maxWidth > 300 ? 36 : 12,
                 bottom: h * 0.16,
                 child: SizedBox(
                   height: 48,
                   child: ElevatedButton(
                     style: AppButton.primary,
                     onPressed: () => _emailSupport(context),
-                    child: Text('Compose/Send Email', style: AppText.buttonPrimary),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text('Compose/Send Email',
+                          textAlign: TextAlign.center,
+                          style: AppText.buttonPrimary),
+                    ),
                   ),
                 ),
               ),
