@@ -29,7 +29,7 @@ class AboutScreen extends StatefulWidget {
   /// built code — that is the whole point of the stamp: proving
   /// which build is installed.
   static const String appVersion = '1.0.0';
-  static const String appBuild = '92';
+  static const String appBuild = '94';
 
   /// One string, one source of truth: the stamp shown in About
   /// and at the top of the share diagnostic report.
@@ -96,19 +96,18 @@ class _AboutScreenState extends State<AboutScreen> {
     );
   }
 
-  Widget _linkRow({required String label, required VoidCallback onTap}) {
-    return InkWell(
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 6),
-        child: Row(
-          children: [
-            Expanded(
-              child: Text(label, style: AppText.dialogItem),
-            ),
-            Icon(Icons.chevron_right, size: 20, color: AppColors.textSecondary),
-          ],
+  Widget _pillLink({required String label, required VoidCallback onTap}) {
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: OutlinedButton(
+        onPressed: onTap,
+        style: OutlinedButton.styleFrom(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
+          minimumSize: const Size(0, 28),
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          shape: const StadiumBorder(),
         ),
+        child: Text(label, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
       ),
     );
   }
@@ -166,7 +165,7 @@ class _AboutScreenState extends State<AboutScreen> {
             ),
             const SizedBox(height: 20),
             // Created by SolutionWise.
-            Text('Created by:', style: AppText.dialog),
+            Text('Created by:', style: AppText.dialog.copyWith(fontSize: 13)),
             const SizedBox(height: 4),
             Image.asset(
               'assets/icon/solutionwise_icon_mobile_apps.PNG',
@@ -178,23 +177,12 @@ class _AboutScreenState extends State<AboutScreen> {
             ),
             const SizedBox(height: 8),
             // Product page link, right after the attribution.
-            TextButton(
-              onPressed: _openProductPage,
-              style: TextButton.styleFrom(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                minimumSize: const Size(0, 28),
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-              ),
-              child: const Text(
-                'Visit the WhereLog product page',
-                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
-              ),
-            ),
-            const SizedBox(height: 16),
+            _pillLink(label: 'Visit the WhereLog product page', onTap: _openProductPage),
+            AppDivider.blue,
             // Version and build information.
             Align(
               alignment: Alignment.centerLeft,
-              child: Text('VERSION', style: AppText.dialogSection),
+              child: Text('VERSION', style: AppText.dialogSection.copyWith(fontSize: 13)),
             ),
             const SizedBox(height: 4),
             GestureDetector(
@@ -207,8 +195,13 @@ class _AboutScreenState extends State<AboutScreen> {
             _row('Backup format', 'Version ${DataTransfer.backupFormatVersion}'),
             const SizedBox(height: 16),
             // Privacy Policy link.
-            _linkRow(label: 'Privacy Policy', onTap: _openPrivacy),
-            const SizedBox(height: 12),
+            _pillLink(label: 'View Privacy Policy', onTap: _openPrivacy),
+            AppDivider.blue,
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Text('CREDITS', style: AppText.dialogSection.copyWith(fontSize: 13)),
+            ),
+            const SizedBox(height: 4),
             // Map credits.
             Align(
               alignment: Alignment.centerLeft,
@@ -216,14 +209,14 @@ class _AboutScreenState extends State<AboutScreen> {
                 'Maps © OpenStreetMap contributors\nSatellite imagery © Esri, Maxar, Earthstar Geographics',
                 style: TextStyle(
                   fontWeight: FontWeight.w400,
-                  fontSize: 12,
+                  fontSize: 13,
                   color: AppColors.textSecondary,
                 ),
               ),
             ),
             const SizedBox(height: 12),
             // Open source licenses.
-            _linkRow(label: 'Open Source Licenses', onTap: _openLicenses),
+            _pillLink(label: 'View Open Source Licenses', onTap: _openLicenses),
             const SizedBox(height: 20),
             // Copyright, last.
             Text(
@@ -231,7 +224,7 @@ class _AboutScreenState extends State<AboutScreen> {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontWeight: FontWeight.w400,
-                fontSize: 12,
+                fontSize: 13,
                 color: AppColors.textSecondary,
               ),
             ),

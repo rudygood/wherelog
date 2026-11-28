@@ -171,7 +171,7 @@ class _SingleGeneralTreeState extends State<_SingleGeneralTree> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(children: [
-             Text('About this Page', style: AppText.dialogSection),
+             Text('ABOUT THIS PAGE', style: AppText.dialogSection.copyWith(fontSize: 13)),
             const Spacer(),
             TextButton(
               onPressed: _toggleHowTo,
@@ -180,9 +180,9 @@ class _SingleGeneralTreeState extends State<_SingleGeneralTree> {
             ),
           ]),
           if (_howToOpen) ...[
-             Text('Location options record the location of Storage Items and Inventory Items. Every entry in these two categories must have a General location and may also have an optional Specific location. There is one shared list of General locations for both, and one shared list of Specific locations under each General — a spot is a spot, whether the thing on it is stored or inventoried. Locations can also be added or edited while adding or editing items, to accommodate new or changed entries.', style: AppText.dialog),
+             Text('Location options record the location of Storage Items and Inventory Items. Every entry in these two categories must have a General location and may also have an optional Specific location. There is one shared list of General locations for both, and one shared list of Specific locations under each General — a spot is a spot, whether the thing on it is stored or inventoried. Locations can also be added or edited while adding or editing items, to accommodate new or changed entries.', style: AppText.dialog.copyWith(fontSize: 13)),
             const SizedBox(height: 6),
-             Text('This page lets you view and manage location options as a whole — particularly useful for prepopulating them before capturing your Storage and Inventory items. Each General appears as an expandable card; expanded, it shows all its Specific locations. Add a new General with the entry field at the bottom of the screen. New Specifics are added in the last row of the list. To edit or delete, tap any entry: a popup lets you update it or delete it — though delete is unavailable while items still use that location.', style: AppText.dialog),
+             Text('This page lets you view and manage location options as a whole — particularly useful for prepopulating them before capturing your Storage and Inventory items. Each General appears as an expandable card; expanded, it shows all its Specific locations. Add a new General with the entry field at the bottom of the screen. New Specifics are added in the last row of the list. To edit or delete, tap any entry: a popup lets you update it or delete it — though delete is unavailable while items still use that location.', style: AppText.dialog.copyWith(fontSize: 13)),
           ],
         ],
       ),
@@ -329,7 +329,7 @@ class _SingleGeneralTreeState extends State<_SingleGeneralTree> {
               ),
             ),
             const SizedBox(width: 4),
-            Text(_editEnabled ? 'Tap entry for edit/delete.' : 'Read only.', style: AppText.dialog),
+            Text(_editEnabled ? 'Tap entry for edit/delete.' : 'Read only.', style: AppText.dialog.copyWith(fontSize: 13)),
           ]),
         ),
         Expanded(
@@ -558,7 +558,7 @@ class _EntryEditDialogState extends State<_EntryEditDialog> {
               onSubmitted: (v) => Navigator.pop(context, (delete: false, name: v)),
             ),
             if (!widget.canDelete)
-              Padding(padding: const EdgeInsets.only(top: 10), child: Text('Delete is unavailable: ${widget.why}.', style: AppText.dialog)),
+              Padding(padding: const EdgeInsets.only(top: 10), child: Text('Delete is unavailable: ${widget.why}.', style: AppText.dialog.copyWith(fontSize: 13))),
           ],
         ),
       ),

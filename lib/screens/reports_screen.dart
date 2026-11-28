@@ -449,7 +449,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
         children: [
-          Text('PERSONAL INVENTORY REPORT', style: AppText.dialogSection),
+          Text('PERSONAL INVENTORY REPORT', style: AppText.dialogSection.copyWith(fontSize: 13)),
           const SizedBox(height: 4),
           Text(
             'An itemized list of your Inventory Items, grouped by General location with serial '
@@ -465,8 +465,8 @@ class _ReportsScreenState extends State<ReportsScreen> {
             style: AppButton.primary,
             child: Text('View Insurance Report', style: AppText.buttonPrimary),
           ),
-          AppDivider.horizontal,
-          Text('ITEMS AND PLACES (CSV)', style: AppText.dialogSection),
+          AppDivider.blue,
+          Text('ITEMS AND PLACES (CSV)', style: AppText.dialogSection.copyWith(fontSize: 13)),
           const SizedBox(height: 4),
           Text(
             'One spreadsheet file for each kind of data — Storage Items, Inventory '
@@ -483,7 +483,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
           ),
           if (_status.isNotEmpty) ...[
             const SizedBox(height: 16),
-            SelectableText(_status, style: AppText.dialog),
+            SelectableText(_status, style: AppText.dialog.copyWith(fontSize: 13)),
           ],
           const SizedBox(height: 24),
         ],

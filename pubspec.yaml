@@ -1,7 +1,7 @@
 name: wherelog
 description: WhereLog - track storage and inventory with 2-tier locations
 publish_to: 'none'
-version: 1.0.0+92
+version: 1.0.0+94
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
@@ -48,6 +48,7 @@ flutter:
     - assets/icon/distance_dots.png
     - assets/icon/wherelog_launcher.png
     - assets/icon/directions_diamond.png
+    - assets/icon/contact_envelope.png
 
   # Roboto Condensed Bold (build 36): the tour headlines use the
   # condensed cut of the same Roboto the app already uses, so the

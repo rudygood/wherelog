@@ -153,8 +153,15 @@ class _HelpScreenState extends State<HelpScreen> {
         children: [
           Padding(
             padding: prosePad,
-            child: Text(_sectionTitles[index],
-                style: AppText.dialogSection.copyWith(fontSize: 13)),
+            child: index == 0
+                ? Row(children: [
+                    Text(_sectionTitles[index],
+                        style: AppText.dialogSection.copyWith(fontSize: 13)),
+                    const SizedBox(width: 8),
+                    Image.asset('assets/icon/app_icon.png', width: 20, height: 20),
+                  ])
+                : Text(_sectionTitles[index],
+                    style: AppText.dialogSection.copyWith(fontSize: 13)),
           ),
           if (subtitle != null) ...[
             const SizedBox(height: 2),
@@ -194,9 +201,6 @@ class _HelpScreenState extends State<HelpScreen> {
   Widget _bodyText(String body) {
     final parts = body.split('WhereLog');
     final style = AppText.dialog.copyWith(fontSize: 13);
-    if (parts.length == 1) {
-      return Text(body, style: style);
-    }
     final spans = <TextSpan>[];
     for (int i = 0; i < parts.length; i++) {
       if (parts[i].isNotEmpty) spans.add(TextSpan(text: parts[i]));
@@ -273,27 +277,51 @@ class _HelpScreenState extends State<HelpScreen> {
             'WhereLog began as an app to remember where things were stored. Lots of people can use help finding things that are hidden away in boxes and bins. Mobile devices that are always close at hand are a great way to keep a log of where your things are located. But the app grew to log where three different types of things are located.\n'
             'Everything lives on your device; backups and reports are how it leaves the app.',
           ),
-          AppDivider.horizontal,
+          Padding(
+            padding: const EdgeInsets.fromLTRB(10, 8, 10, 0),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: OutlinedButton(
+                onPressed: () {
+                  Navigator.of(context).push(MaterialPageRoute(
+                    builder: (_) => OnboardingScreen(
+                      isFirstRun: false,
+                      onDone: () => Navigator.of(context).pop(),
+                    ),
+                  ));
+                },
+                style: OutlinedButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
+                  minimumSize: const Size(0, 28),
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  shape: const StadiumBorder(),
+                ),
+                child: const Text('See the introduction again',
+                    style: TextStyle(fontSize: 13)),
+              ),
+            ),
+          ),
+          AppDivider.blue,
           _section(
             1,
             'The WhereLog main page has three tabs. Each tab contains a log of items and their location. The Storage Items log lists the location of items you have stored. The Inventory Items log contains a list of your assets. The Places of Interest tab is a log of GPS coordinates for places you want to be able to find again even if they do not have an address.\n'
             'When you need to locate an item or place you will do it from this main page. You can search for an item on any of the three tabs, and filter and sort the list — see Finding Things below for how.',
             excerpt: const TabBarMock(),
           ),
-          AppDivider.horizontal,
+          AppDivider.blue,
           _section(
             2,
             'WhereLog\u2019s design accommodates different types of users. Some may not want to track all three types of information. You can arrange the main page tab order in Settings to match your own preference. You can reorder the tabs, but every tab stays on the page — there is no way to turn one off.\n'
             'The app allows users to log items with only a name and location if this minimal information is all they need. You can also add more details for each item.',
           ),
-          AppDivider.horizontal,
+          AppDivider.blue,
           _section(
             3,
             'Tap the + Add button at the bottom of the tab to open the Add screen. Enter the location and the name. When you add the location and name for the item they are automatically displayed as a unit at the top of the Add screen.\n'
             'The location for Storage Items and Inventory Items consists of a General location and an optional Specific location. (More detail on locations is in Locations, below.)',
             excerpt: const AddFormMock(),
           ),
-          AppDivider.horizontal,
+          AppDivider.blue,
           _section(
             4,
             'Additional details you can add for Storage Items and Inventory Items are not the same. You can add more details for the Inventory Items because the information is needed if you want to generate a Personal Inventory Report for insurance or other purposes. You can see the detail input portions of the Add screens above.',
@@ -327,7 +355,7 @@ class _HelpScreenState extends State<HelpScreen> {
                 'The notes and photos can be hidden to save screen space. This might be especially desirable if you don\u2019t use these features. Hiding these items does not change their contents, it simply hides them from being viewed on this screen. The notes area when visible is only a small scrollable area on the screen, but it can be expanded to a larger area for ease of entering and reading larger amounts of text.\n'
                 'Once you have entered all the information for an entry, tap the + Add Item button to save the item. Notice the Add screen does not close and the location information stays on the screen after each add. This process allows you to enter another item and the location is unchanged so you can easily add another item stored in the same location. However, if the next item you add is stored in another location make sure you change it. When you have no additional items to add use the back arrow at the top of the screen to return to the main page.',
           ),
-          AppDivider.horizontal,
+          AppDivider.blue,
           _section(
             5,
             'Every Storage item and Inventory item has a General location (a room, an outbuilding, a storage rental) and may also have a Specific location (a shelf, a closet, a box, or a bin).\n'
@@ -337,7 +365,7 @@ class _HelpScreenState extends State<HelpScreen> {
             'The tree structure can be viewed in an edit mode or a read-only mode, using the pencil switch at the top of the screen. The page opens in edit mode. When in edit mode, the last branch for a General location is an add row where you can type a new Specific and tap + Add. While in edit mode you can also tap an entry and a popup dialog will allow you to edit or delete the entry. The delete is only enabled if there are no items linked to that location. There is also a place at the bottom of the screen to add a new General.',
             excerpt: const LocationCardMock(),
           ),
-          AppDivider.horizontal,
+          AppDivider.blue,
           _section(
             6,
             'The location for a Place of Interest (POI) is always GPS coordinates with optional address. Saving the GPS locations of Places of Interest that have no address is an important feature of WhereLog.\n'
@@ -361,7 +389,7 @@ class _HelpScreenState extends State<HelpScreen> {
                 'You may click the Map GPS button and drop a pin to select a location on the Map. While viewing the map you may search for locations near to the location where you want to drop your pin. This feature uses a map displayed within the WhereLog app.\n'
                 'You may add an optional address to any POI you create. If there is an address known for the location you are importing, it will usually appear automatically in the address field. There is also a read-only field that attempts to record the source through which a POI was added.',
           ),
-          AppDivider.horizontal,
+          AppDivider.blue,
           _section(
             7,
             'Finding things or places when you need them is the most important benefit of the WhereLog app. To assist you finding the WhereLog entry you need, each tab has a search function that can be accessed by tapping the magnifying glass (search icon). Just type a portion of the name to narrow down the entries.\n'
@@ -374,14 +402,14 @@ class _HelpScreenState extends State<HelpScreen> {
               ],
             ),
           ),
-          AppDivider.horizontal,
+          AppDivider.blue,
           _section(
             8,
             'The SELECT button at the bottom of the main page tabs shifts the list into a Select mode allowing you to select items in the list of the selected tab. You can select entries by tapping the checkbox shown next to each entry. A checkmark in the box identifies the selected entries. The bar at the bottom shows the number you have selected.\n'
             'While in Select mode buttons are shown below the list of items on the tab. MOVE does not apply to Places of Interest, so the Places tab shows only CANCEL and DELETE. The CANCEL button will end the Select mode and no action will be performed on the selected entries. The other buttons allow you to either delete the selected entries or move Storage or Inventory entries to a different location (change the location at which they are stored or located). MOVE and DELETE stay greyed out until you check at least one entry. If you select the MOVE option you will need to specify a new location just as you specify a new location when adding or editing items. This feature should be used carefully because there is no way to automatically reverse this move.',
             excerpt: const SelectBarMock(),
           ),
-          AppDivider.horizontal,
+          AppDivider.blue,
           _section(
             9,
             'The Export/Import feature can be accessed from the main page menu (Menu > Export / Import). You can export your data anytime to a ZIP backup. It will save all your data including photos in a ZIP file. You must select a folder where the ZIP file will be saved each time you export (backup) your data. The name of the ZIP file identifies the precise time the export was performed.\n'
@@ -390,44 +418,28 @@ class _HelpScreenState extends State<HelpScreen> {
             subtitle: 'Export / Import',
             excerpt: const ExportImportMock(),
           ),
-          AppDivider.horizontal,
+          AppDivider.blue,
           _section(
             10,
             'There is a Reports option on the main page menu. (Menu > Reports). The first feature on this page is the Personal Inventory Report, a print-ready PDF for insurance records \u2014 it opens as a preview you can print or share to Files.\n'
             'There is also an option to create three CSV files which can be viewed and manipulated as a spreadsheet. These three files are an export of the three types of data stored in your app. You can use these files for any purpose you wish, but you cannot load them back into WhereLog.',
             excerpt: const ReportsMock(),
           ),
-          AppDivider.horizontal,
+          AppDivider.blue,
           _section(
             11,
             'There are a few settings that allow you to tailor WhereLog to your preferences available through main page menu (Menu > Settings).\n'
             'You may set the Display Mode for the app to one of three options; System, Light, or Dark\n'
             'You may change the order of the three tabs on the Main Screen. You can simply drag the tabs into the order you prefer them to be on the main page.\n'
-            'The Confirm Deletes setting lets you determine if the app will ask you for a confirmation when deleting information from the app. Leaving this on is the safe option; turning it off and data will be immediately deleted when you tap a delete button or icon.\n'
             'The Intro setting permits the Intro screens to be shown at app startup after they have been turned off. The Intro screens are shown each time you start up the app until you choose to turn them off. Any time the screens play you are given an opportunity to turn them off. This feature is included so you can intentionally reverse that decision.',
           ),
-          AppDivider.horizontal,
+          AppDivider.blue,
           _section(
             12,
             'If something goes wrong you can always send an email message to WhereLog support. (Menu > Contact / Support). The version number from your app is automatically included in the email.\n'
             'If a share into WhereLog misbehaves, long-press the WhereLog title on the main screen for a copyable diagnostics report to send with your message.',
           ),
-          AppDivider.horizontal,
-          // Onboarding replay (2026-11-15, build 24): the seven first-run
-          // screens, for anyone who skipped through too fast. Opens as a
-          // replay — the last button says Done, and nothing is re-recorded.
-          TextButton(
-            onPressed: () {
-              Navigator.of(context).push(MaterialPageRoute(
-                builder: (_) => OnboardingScreen(
-                  isFirstRun: false,
-                  onDone: () => Navigator.of(context).pop(),
-                ),
-              ));
-            },
-            child: const Text('See the introduction again',
-                style: TextStyle(fontSize: 13)),
-          ),
+          AppDivider.blue,
           const SizedBox(height: 24),
           // Bottom space (2026-11-20, build 69): one viewport of
           // space after the last section, so SETTINGS and GETTING

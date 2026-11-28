@@ -1623,9 +1623,8 @@ class PoiImportDialogMock extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Text('Import Places',
-              style: TextStyle(
-                  fontSize: 18, fontWeight: FontWeight.bold, color: _kInk)),
+          const Text('POI Import Queue',
+              style: TextStyle(fontWeight: FontWeight.bold, color: _kInk)),
           const SizedBox(height: 12),
           Container(
             padding: const EdgeInsets.all(12),

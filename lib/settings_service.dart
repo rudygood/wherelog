@@ -4,7 +4,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 class SettingsService {
   static const String _kTheme = 'theme';
   static const String _kTabOrder = 'tabOrder';
-  static const String _kConfirmDelete = 'confirmDelete';
   static const String _kPendingImports = 'pendingImports';
   static const String _kShowIntro = 'showIntro';
 
@@ -69,14 +68,6 @@ class SettingsService {
     await p.setStringList(_kTabOrder, canonical);
   }
 
-  Future<bool> getConfirmDelete() async {
-    final p = await _prefs;
-    return p.getBool(_kConfirmDelete) ?? true;
-  }
-  Future<void> setConfirmDelete(bool v) async {
-    final p = await _prefs;
-    await p.setBool(_kConfirmDelete, v);
-  }
 
   Future<List<Map<String, dynamic>>> getPendingImports() async {
     final pref = await _prefs;

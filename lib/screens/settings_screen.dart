@@ -12,7 +12,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
   final svc = SettingsService();
   String theme = 'system';
   List<String> tabOrder = ['Storage Items', 'Inventory Items', 'Places of Interest'];
-  bool confirmDelete = true;
   bool showIntro = true;
   int _pressedIndex = -1;
 
@@ -47,7 +46,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
     theme = await svc.getTheme();
     final stored = await svc.getTabOrder();
     tabOrder = _normalize(stored);
-    confirmDelete = await svc.getConfirmDelete();
     showIntro = await svc.getShowIntro();
     setState(() {});
   }
@@ -191,7 +189,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-           Text('DISPLAY MODE', style: AppText.dialogSection),
+           Text('DISPLAY MODE', style: AppText.dialogSection.copyWith(fontSize: 13)),
           const SizedBox(height: 8),
           Wrap(
             alignment: WrapAlignment.start,
@@ -202,55 +200,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ],
           ),
 
-          AppDivider.horizontal,
+          AppDivider.blue,
 
-           Text('MAIN SCREEN TAB ORDER', style: AppText.dialogSection),
+           Text('MAIN SCREEN TAB ORDER', style: AppText.dialogSection.copyWith(fontSize: 13)),
           const SizedBox(height: 4),
-           Text('Drag the tabs left or right to change their order.', style: AppText.dialog),
+           Text('Drag the tabs left or right to change their order.', style: AppText.dialog.copyWith(fontSize: 13)),
           const SizedBox(height: 12),
           _buildReorderableArea(),
 
-          AppDivider.horizontal,
-
-          SwitchListTile(
-            title:  Text('CONFIRM DELETES', style: AppText.dialogSection),
-            subtitle:  Text('Ask for confirmation before deleting information', style: AppText.dialog),
-            value: confirmDelete,
-            activeColor: AppColors.white,
-            activeTrackColor: AppColors.buttonBg,
-            inactiveThumbColor: AppColors.white,
-            inactiveTrackColor: AppColors.border,
-            contentPadding: EdgeInsets.zero,
-            onChanged: (v) async {
-              if (!v) {
-                final ok = await showDialog<bool>(
-                  context: context,
-                  builder: (_) => AlertDialog(
-                    backgroundColor: AppColors.card,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppBorder.radius), side: AppBorder.side),
-                    insetPadding: AppDialog.inset(context, fullWidth: false),
-        titlePadding: AppDialog.titlePadding,
-        title:  Text('TURN OFF DELETE CONFIRMATION?', style: AppText.dialogTitle),
-                    content:  Text('If off, items are deleted immediately with no undo.', style: AppText.dialogAlert),
-                    actions: [
-                      TextButton(onPressed: ()=>Navigator.pop(context,false), child: const Text('Cancel')),
-                      ElevatedButton(onPressed: ()=>Navigator.pop(context,true), style: AppButton.primary, child: const Text('Turn Off Anyway')),
-                    ],
-                  ),
-                );
-                if (ok != true) return;
-              }
-              setState(()=>confirmDelete=v);
-              svc.setConfirmDelete(v);
-            },
-          ),
+          AppDivider.blue,
 
           // Intro (2026-11-16, build 33): the introduction shows on
           // launch while this is on. Turning it off here is the way
           // back on after "Turn off intro" in the tour itself.
           SwitchListTile(
-            title:  Text('INTRO', style: AppText.dialogSection),
-            subtitle:  Text('Show the introduction when WhereLog opens', style: AppText.dialog),
+            title:  Text('INTRO', style: AppText.dialogSection.copyWith(fontSize: 13)),
+            subtitle:  Text('Show the introduction when WhereLog opens', style: AppText.dialog.copyWith(fontSize: 13)),
             value: showIntro,
             activeColor: AppColors.white,
             activeTrackColor: AppColors.buttonBg,

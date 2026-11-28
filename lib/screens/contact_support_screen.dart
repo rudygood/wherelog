@@ -61,6 +61,70 @@ class ContactSupportScreen extends StatelessWidget {
     );
   }
 
+  Widget _envelopeCard(BuildContext context) {
+    return AspectRatio(
+      aspectRatio: 0.904,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final h = constraints.maxHeight;
+          return Stack(
+            children: [
+              Positioned.fill(
+                child: Image.asset(
+                  'assets/icon/contact_envelope.png',
+                  fit: BoxFit.contain,
+                  color: AppColors.textPrimary,
+                ),
+              ),
+              Positioned(
+                top: h * 0.27,
+                left: 24,
+                right: 24,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text('EMAIL', style: AppText.dialogTitle),
+                    IconButton(
+                      icon: Icon(Icons.copy, size: 22, color: AppColors.textPrimary),
+                      tooltip: 'Copy email address',
+                      onPressed: () => _copyAddress(context),
+                    ),
+                  ],
+                ),
+              ),
+              Positioned(
+                top: h * 0.405,
+                left: 20,
+                right: 20,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: SelectableText(
+                    supportEmail,
+                    textAlign: TextAlign.center,
+                    style: AppText.dialogItem,
+                  ),
+                ),
+              ),
+              Positioned(
+                left: 36,
+                right: 36,
+                bottom: h * 0.16,
+                child: SizedBox(
+                  height: 48,
+                  child: ElevatedButton(
+                    style: AppButton.primary,
+                    onPressed: () => _emailSupport(context),
+                    child: Text('Compose/Send Email', style: AppText.buttonPrimary),
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -75,46 +139,24 @@ class ContactSupportScreen extends StatelessWidget {
               'If you have questions, feedback, or a problem to report — we would like to hear it.',
               style: AppText.dialog,
             ),
+            const SizedBox(height: 16),
+            _envelopeCard(context),
             const SizedBox(height: 20),
-            Text('EMAIL', style: AppText.dialogSection),
+            Text('THINGS TO INCLUDE:', style: AppText.dialogSection.copyWith(fontSize: 13)),
             const SizedBox(height: 4),
-            Row(
-              children: [
-                Expanded(
-                  child: SelectableText(supportEmail, style: AppText.dialogItem),
-                ),
-                IconButton(
-                  icon: Icon(Icons.copy, size: 20, color: AppColors.textSecondary),
-                  tooltip: 'Copy email address',
-                  onPressed: () => _copyAddress(context),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                style: AppButton.primary,
-                onPressed: () => _emailSupport(context),
-                child: Text('Compose/Send Email', style: AppText.buttonPrimary),
-              ),
-            ),
+            Text('• What you were doing.', style: AppText.dialog.copyWith(fontSize: 13)),
+            Text('• What happened.', style: AppText.dialog.copyWith(fontSize: 13)),
+            Text('• What you expected.', style: AppText.dialog.copyWith(fontSize: 13)),
+            Text('• App version (automatic)', style: AppText.dialog.copyWith(fontSize: 13)),
             const SizedBox(height: 20),
-            Text('Things to include:', style: AppText.dialogSection),
-            const SizedBox(height: 4),
-            Text('• What you were doing.', style: AppText.dialog),
-            Text('• What happened.', style: AppText.dialog),
-            Text('• What you expected.', style: AppText.dialog),
-            Text('• App version (automatic)', style: AppText.dialog),
-            const SizedBox(height: 20),
-            Text('PRIVACY', style: AppText.dialogSection),
+            Text('PRIVACY', style: AppText.dialogSection.copyWith(fontSize: 13)),
             const SizedBox(height: 4),
             Text(
               'Your email contains only what you write, plus the app version shown below. Nothing else is sent from the app.',
               style: AppText.dialog,
             ),
             const SizedBox(height: 20),
-            Text('VERSION', style: AppText.dialogSection),
+            Text('VERSION', style: AppText.dialogSection.copyWith(fontSize: 13)),
             const SizedBox(height: 4),
             Text(AboutScreen.versionLabel, style: AppText.dialogItem),
           ],

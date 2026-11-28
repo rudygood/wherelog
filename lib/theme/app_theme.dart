@@ -155,6 +155,7 @@ class AppBorder {
 class AppDivider {
   static Divider get horizontal => Divider(height: 28, thickness: 0.8, color: AppColors.border);
   static Divider get horizontalTight => Divider(height: 16, thickness: 0.8, color: AppColors.border);
+  static Divider get blue => const Divider(height: 28, thickness: 2, color: AppColors.logoBlue);
 }
 
 class AppButton {

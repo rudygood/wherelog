@@ -421,7 +421,7 @@ class _ExportImportScreenState extends State<ExportImportScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(children: [
-             Text('Important information', style: AppText.dialogSection),
+             Text('IMPORTANT INFORMATION', style: AppText.dialogSection.copyWith(fontSize: 13)),
             const Spacer(),
             TextButton(
               onPressed: _toggleInfo,
@@ -430,7 +430,7 @@ class _ExportImportScreenState extends State<ExportImportScreen> {
             ),
           ]),
           if (_infoExpanded)
-             Text('Imports and Exports utilize a ZIP file that stores the app\'s data and images for backups and transfers. Start Export asks for the folder to write to, and Select a Backup asks for the backup file to open — navigate to wherever your backups live. Before a restore replaces your data, a copy of the current database is saved inside the app. The Auto-Backups button can load that copy back to undo the restore.', style: AppText.dialog),
+             Text('Imports and Exports utilize a ZIP file that stores the app\'s data and images for backups and transfers. Start Export asks for the folder to write to, and Select a Backup asks for the backup file to open — navigate to wherever your backups live. Before a restore replaces your data, a copy of the current database is saved inside the app. The Auto-Backups button can load that copy back to undo the restore.', style: AppText.dialog.copyWith(fontSize: 13)),
         ],
       ),
     );
@@ -443,14 +443,14 @@ class _ExportImportScreenState extends State<ExportImportScreen> {
       insetPadding: AppDialog.inset(c, fullWidth: true),
         titlePadding: AppDialog.titlePadding,
       title: AppDialog.header('MORE INFORMATION', () => Navigator.pop(c)),
-      content: const SingleChildScrollView(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text('Export', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
-        SizedBox(height: 4),
-        Text('Start Export asks for a folder, then writes a ZIP backup of all records and their photos into it. The file name carries the date and time it was made. There is no standing folder setting — each export asks, each time.', style: TextStyle(fontSize: 12)),
-        SizedBox(height: 10),
-        Text('Restore', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
-        SizedBox(height: 4),
-        Text('Select a Backup asks for the backup file, wherever it lives. Its record counts then appear beside the current counts below, and View Backup shows its contents before you decide. Restoring replaces all current data; a backup of the current data is written automatically first, to the app\'s own backup folder, so a restore can be undone. Restoring an auto-backup itself creates no new one. When one exists, an Auto-Backups button below the main buttons loads it directly — the newest three are kept and older ones are deleted automatically. The app\'s folder is removed if the app is uninstalled.', style: TextStyle(fontSize: 12)),
+      content: SingleChildScrollView(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text('EXPORT', style: AppText.dialogSection.copyWith(fontSize: 13)),
+        const SizedBox(height: 4),
+        Text('Start Export asks for a folder, then writes a ZIP backup of all records and their photos into it. The file name carries the date and time it was made. There is no standing folder setting — each export asks, each time.', style: AppText.dialog.copyWith(fontSize: 13)),
+        const SizedBox(height: 10),
+        Text('RESTORE', style: AppText.dialogSection.copyWith(fontSize: 13)),
+        const SizedBox(height: 4),
+        Text('Select a Backup asks for the backup file, wherever it lives. Its record counts then appear beside the current counts below, and View Backup shows its contents before you decide. Restoring replaces all current data; a backup of the current data is written automatically first, to the app\'s own backup folder, so a restore can be undone. Restoring an auto-backup itself creates no new one. When one exists, an Auto-Backups button below the main buttons loads it directly — the newest three are kept and older ones are deleted automatically. The app\'s folder is removed if the app is uninstalled.', style: AppText.dialog.copyWith(fontSize: 13)),
       ])),
       actions: [TextButton(onPressed: () => Navigator.pop(c), child: const Text('Close'))],
     ));
@@ -563,7 +563,7 @@ class _ExportImportScreenState extends State<ExportImportScreen> {
               labelRight: true,
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(_selection!.fileName, style:  TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
-                const SizedBox(height: 4),
+                const const SizedBox(height: 4),
                 Row(children: [
                   Expanded(child: Text('Exported: ${_fmtExported(_selection!)}', style:  TextStyle(fontSize: 12, color: AppColors.textPrimary))),
                   Text('Format version ${_selection!.formatVersion}', style:  TextStyle(fontSize: 12, color: AppColors.textPrimary)),
@@ -572,7 +572,7 @@ class _ExportImportScreenState extends State<ExportImportScreen> {
                  Text('Current database record counts are shown below beside the backup record counts.', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
               ]),
             ),
-            const SizedBox(height: 10),
+            const const SizedBox(height: 10),
             Row(
               children: [
                 _actionButton(label: 'View\nBackup', color: AppColors.buttonBg, onPressed: _busy ? null : _viewSelected),
