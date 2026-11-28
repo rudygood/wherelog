@@ -255,7 +255,9 @@ class _PoiAddScreenState extends State<PoiAddScreen> {
       final ok = await showDialog<bool>(context: context, builder: (c) => AlertDialog(
         backgroundColor: AppColors.card,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppBorder.radius), side: AppBorder.side),
-        insetPadding: const EdgeInsets.symmetric(horizontal: 40, vertical: 24),
+        alignment: Alignment.topCenter,
+        insetPadding: EdgeInsets.fromLTRB(40, MediaQuery.of(c).padding.top, 40, 24),
+        titlePadding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
         title:  Text('NAME THIS PLACE?', style: AppText.dialogTitle),
         content: Text('This place still has the label from its import ("${widget.initialName}"). Is it OK to save it as "Unnamed place" for now? You can rename it any time from the edit screen.', style: const TextStyle(fontSize: 12)),
         actions: [

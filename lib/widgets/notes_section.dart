@@ -76,15 +76,13 @@ class _NotesSectionState extends State<NotesSection> {
             ),
             const SizedBox(height: 8),
             Flexible(
-              child: Padding(
-                padding: EdgeInsets.only(bottom: MediaQuery.of(c).viewInsets.bottom),
-                child: TextField(
-                  controller: tempCtrl,
-                  textCapitalization: TextCapitalization.sentences,
-                  focusNode: focusNode,
-                  minLines: 8,
-                  maxLines: 20,
-                  scrollPhysics: const AlwaysScrollableScrollPhysics(),
+              child: TextField(
+                controller: tempCtrl,
+                textCapitalization: TextCapitalization.sentences,
+                focusNode: focusNode,
+                expands: true,
+                maxLines: null,
+                scrollPhysics: const AlwaysScrollableScrollPhysics(),
                   autofocus: true,
                   style: AppText.inputMulti,
                   decoration: InputDecoration(
@@ -96,7 +94,6 @@ class _NotesSectionState extends State<NotesSection> {
                     filled: true,
                     fillColor: AppColors.surface,
                   ),
-                ),
               ),
             ),
             const SizedBox(height: 12),

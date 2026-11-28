@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../data/location_data.dart';
 import '../theme/app_theme.dart';
+import 'app_sheet.dart';
 
 /// Location filter - similar to required_section.dart location part
 /// but NO chips, NO add. Just fields that open picker sheets.
@@ -42,11 +43,9 @@ class LocationFilterSection extends StatelessWidget {
   }
 
   Future<void> openGeneralPicker(BuildContext context) async {
-    final result = await showModalBottomSheet<String>(
+    final result = await showModalTopSheet<String>(
       context: context,
-      isScrollControlled: true,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.sheet)),
-      builder: (c) => _GeneralPickerSheet(
+      builder: (c, _) => _GeneralPickerSheet(
         title: 'General',
         existing: ['All', ...generalList],
         hint: 'Search General',
@@ -68,11 +67,9 @@ class LocationFilterSection extends StatelessWidget {
   Future<void> openSpecificPicker(BuildContext context) async {
     if (selectedGeneral == 'All' || selectedGeneral.isEmpty) return;
     final specifics = specificsFor(selectedGeneral);
-    final result = await showModalBottomSheet<String>(
+    final result = await showModalTopSheet<String>(
       context: context,
-      isScrollControlled: true,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.sheet)),
-      builder: (c) => _SpecificPickerSheet(
+      builder: (c, _) => _SpecificPickerSheet(
         title: 'Specific for $selectedGeneral',
         existing: specifics,
         hint: 'Search Specific',
@@ -210,14 +207,7 @@ class _GeneralPickerSheetState extends State<_GeneralPickerSheet> {
   @override
   Widget build(BuildContext context) {
     final filtered = widget.existing.where((e) => filter.isEmpty || e.toLowerCase().contains(filter.toLowerCase())).toList();
-    return DraggableScrollableSheet(
-      initialChildSize: 0.8,
-      minChildSize: 0.5,
-      maxChildSize: 0.9,
-      expand: false,
-      builder: (c, scroll) => Padding(
-        padding: EdgeInsets.all(16),
-        child: Column(children: [
+    return Column(mainAxisSize: MainAxisSize.min, children: [
           Row(children: [
             Text(AppText.upper(widget.title), style: AppText.dialogTitle),
             Spacer(),
@@ -232,9 +222,8 @@ class _GeneralPickerSheetState extends State<_GeneralPickerSheet> {
             ),
           ),
           SizedBox(height: 8),
-          Expanded(
+          Flexible(
             child: ListView.builder(
-              controller: scroll,
               itemCount: filtered.length,
               itemBuilder: (c, i) {
                 final e = filtered[i];
@@ -245,9 +234,7 @@ class _GeneralPickerSheetState extends State<_GeneralPickerSheet> {
               },
             ),
           ),
-        ]),
-      ),
-    );
+        ]);
   }
 }
 
@@ -274,14 +261,7 @@ class _SpecificPickerSheetState extends State<_SpecificPickerSheet> {
   @override
   Widget build(BuildContext context) {
     final filtered = widget.existing.where((e) => filter.isEmpty || e.toLowerCase().contains(filter.toLowerCase())).toList();
-    return DraggableScrollableSheet(
-      initialChildSize: 0.8,
-      minChildSize: 0.5,
-      maxChildSize: 0.9,
-      expand: false,
-      builder: (c, scroll) => Padding(
-        padding: EdgeInsets.all(16),
-        child: Column(children: [
+    return Column(mainAxisSize: MainAxisSize.min, children: [
           Row(children: [
             Text(AppText.upper(widget.title), style: AppText.dialogTitle),
             Spacer(),
@@ -302,11 +282,10 @@ class _SpecificPickerSheetState extends State<_SpecificPickerSheet> {
             onTap: () => Navigator.pop(context, ''),
           ),
           Divider(),
-          Expanded(
+          Flexible(
             child: filtered.isEmpty
                 ? Center(child: Text('No matches', style: TextStyle(color: AppColors.textDisabled)))
                 : ListView.builder(
-                    controller: scroll,
                     itemCount: filtered.length,
                     itemBuilder: (c, i) {
                       final e = filtered[i];
@@ -317,8 +296,6 @@ class _SpecificPickerSheetState extends State<_SpecificPickerSheet> {
                     },
                   ),
           ),
-        ]),
-      ),
-    );
+        ]);
   }
 }

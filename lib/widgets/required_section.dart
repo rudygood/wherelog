@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../data/location_data.dart';
 import '../theme/app_theme.dart';
+import 'app_sheet.dart';
 
 enum RequiredSectionSource { storage, inventory }
 
@@ -173,11 +174,9 @@ class _RequiredSectionState extends State<RequiredSection> {
   }
 
   Future<void> openGeneralPicker() async {
-    final r = await showModalBottomSheet<String>(
+    final r = await showModalTopSheet<String>(
       context: context,
-      isScrollControlled: true,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.sheet)),
-      builder: (c) => _GeneralSpecificPickerSheet(
+      builder: (c, _) => _GeneralSpecificPickerSheet(
         title: 'General',
         existing: generalList,
         hint: 'Search General',
@@ -193,11 +192,9 @@ class _RequiredSectionState extends State<RequiredSection> {
   Future<void> openSpecificPicker() async {
     if (widget.generalController.text.trim().isEmpty) return;
     final parent = scopedGeneralName;
-    final r = await showModalBottomSheet<String>(
+    final r = await showModalTopSheet<String>(
       context: context,
-      isScrollControlled: true,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.sheet)),
-      builder: (c) => _GeneralSpecificPickerSheet(
+      builder: (c, _) => _GeneralSpecificPickerSheet(
         title: 'Specific for $parent',
         existing: getSpecificsForCurrentGeneral(),
         hint: 'Search Specific',
@@ -313,7 +310,9 @@ class _RequiredSectionState extends State<RequiredSection> {
     return showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        insetPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 24),
+        alignment: Alignment.topCenter,
+        insetPadding: EdgeInsets.fromLTRB(12, MediaQuery.of(c).padding.top, 12, 24),
+        titlePadding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
         title:  Text('CAPITALIZATION DIFFERS', style: AppText.dialogTitle),
         content: Text('"$typed" matches the existing "$stored" except for capitalization.',
             style: AppText.dialog),
@@ -333,7 +332,9 @@ class _RequiredSectionState extends State<RequiredSection> {
     return showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        insetPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 24),
+        alignment: Alignment.topCenter,
+        insetPadding: EdgeInsets.fromLTRB(12, MediaQuery.of(c).padding.top, 12, 24),
+        titlePadding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
         title:  Text('CHANGE CAPITALIZATION', style: AppText.dialogTitle),
         content: Text(
             'Change "$anchor" to "$text"? Only the capitalization is different; every item filed under it keeps the new spelling.',
@@ -358,7 +359,9 @@ class _RequiredSectionState extends State<RequiredSection> {
     return showDialog<String>(
       context: context,
       builder: (c) => AlertDialog(
-        insetPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 24),
+        alignment: Alignment.topCenter,
+        insetPadding: EdgeInsets.fromLTRB(12, MediaQuery.of(c).padding.top, 12, 24),
+        titlePadding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
         title:  Text('RENAME OR ADD?', style: AppText.dialogTitle),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -634,14 +637,7 @@ class _GeneralSpecificPickerSheetState extends State<_GeneralSpecificPickerSheet
   @override
   Widget build(BuildContext context) {
     final filtered = widget.existing.where((e) => filter.isEmpty || e.toLowerCase().contains(filter.toLowerCase())).toList();
-    return DraggableScrollableSheet(
-      initialChildSize: 0.85,
-      minChildSize: 0.5,
-      maxChildSize: 0.95,
-      expand: false,
-      builder: (c, scroll) => Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(children: [
+    return Column(mainAxisSize: MainAxisSize.min, children: [
           Row(children: [
             Text(AppText.upper(widget.title), style: AppText.dialogTitle),
             const Spacer(),
@@ -657,9 +653,8 @@ class _GeneralSpecificPickerSheetState extends State<_GeneralSpecificPickerSheet
           ),
           const SizedBox(height: 8),
           if (widget.allowBlank) ListTile(title:  Text('(None)', style: AppText.dialogItem), onTap: () => Navigator.pop(context, '')),
-          Expanded(
+          Flexible(
             child: ListView.builder(
-              controller: scroll,
               itemCount: filtered.length,
               itemBuilder: (c, i) {
                 final e = filtered[i];
@@ -667,8 +662,6 @@ class _GeneralSpecificPickerSheetState extends State<_GeneralSpecificPickerSheet
               },
             ),
           ),
-        ]),
-      ),
-    );
+        ]);
   }
 }

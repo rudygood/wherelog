@@ -369,17 +369,11 @@ class _HomeScreenState extends State<HomeScreen>
 
   // ---- Import POI methods - selectable list, keep until Save ----
   Future<void> _openImportSheet() async {
-    await showModalBottomSheet(
+    await showModalTopSheet(
       context: context,
-      isScrollControlled: true,
-      builder: (ctx) {
-        return StatefulBuilder(
-          builder: (ctx, setSheetState) {
-            return SafeArea(
-              child: Padding(
-                padding: EdgeInsets.all(16),
-                child: SingleChildScrollView(
-                  child: Column(
+      builder: (ctx, setSheetState) {
+        return SingleChildScrollView(
+          child: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -436,11 +430,7 @@ class _HomeScreenState extends State<HomeScreen>
                       SizedBox(height: 8),
                       OutlinedButton(onPressed: () => Navigator.pop(ctx), child: Text('Close')),
                     ],
-                  ),
-                ),
-              ),
-            );
-          },
+          ),
         );
       },
     );
@@ -872,7 +862,9 @@ class _HomeScreenState extends State<HomeScreen>
     await showDialog<void>(
       context: context,
       builder: (c) => AlertDialog(
-        insetPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 24),
+        alignment: Alignment.topCenter,
+        insetPadding: EdgeInsets.fromLTRB(12, MediaQuery.of(c).padding.top, 12, 24),
+        titlePadding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
         title: Row(children: [Expanded(child: Text('SHARE DIAGNOSTICS', style: AppText.dialogTitle)), IconButton(icon: const Icon(Icons.close), onPressed: () => Navigator.pop(c))]),
         content: SizedBox(
           width: double.maxFinite,
@@ -1834,7 +1826,7 @@ class _HomeScreenState extends State<HomeScreen>
               Row(children: [Expanded(child: Text('MOVE ${currentSelected.length} ITEMS', style: AppText.dialogTitle)), IconButton(icon: Icon(Icons.close), onPressed: () => Navigator.pop(c, false))]),
               SizedBox(height: 16),
               DropdownButtonFormField<String>(
-                  decoration: InputDecoration(labelText: 'Place', border: OutlineInputBorder()),
+                  decoration: InputDecoration(labelText: 'General Area (required)', hintText: 'e.g. Garage, Attic', border: OutlineInputBorder()),
                   value: selectedPlace,
                   items: placesList.map((p) => DropdownMenuItem(value: p.name, child: Text(p.name))).toList(),
                   onChanged: (v) => setModal(() {
@@ -1843,7 +1835,7 @@ class _HomeScreenState extends State<HomeScreen>
                       })),
               SizedBox(height: 12),
               DropdownButtonFormField<String>(
-                  decoration: InputDecoration(labelText: 'Bin (optional)', border: OutlineInputBorder()),
+                  decoration: InputDecoration(labelText: 'Specific Area (optional)', hintText: 'e.g. Bin 1, Shelf A (optional)', border: OutlineInputBorder()),
                   value: selectedBin,
                   items: bins.map((b) => DropdownMenuItem(value: b, child: Text(b))).toList(),
                   onChanged: (v) => setModal(() => selectedBin = v)),

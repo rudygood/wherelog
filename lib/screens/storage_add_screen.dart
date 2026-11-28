@@ -39,7 +39,7 @@ class _StorageAddScreenState extends State<StorageAddScreen> {
   final _locationData = SqliteLocationData();
 
   void showCenterNotice(String msg) {
-    showDialog(context: context, builder: (c) => Dialog(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.sheet)), child: Padding(padding: const EdgeInsets.all(20), child: Column(mainAxisSize: MainAxisSize.min, children: [Icon(Icons.check_circle, size: 48, color: AppColors.success), const SizedBox(height: 12), Text(msg, style: AppText.dialogNotice, textAlign: TextAlign.center), const SizedBox(height: 16), SizedBox(width: double.infinity, child: ElevatedButton(onPressed: () => Navigator.pop(c), style: AppButton.primary, child: const Text('OK')))]))));
+    showDialog(context: context, builder: (c) => Dialog(alignment: Alignment.topCenter, insetPadding: EdgeInsets.fromLTRB(40, MediaQuery.of(c).padding.top, 40, 24), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.sheet)), child: Padding(padding: const EdgeInsets.all(20), child: Column(mainAxisSize: MainAxisSize.min, children: [Icon(Icons.check_circle, size: 48, color: AppColors.success), const SizedBox(height: 12), Text(msg, style: AppText.dialogNotice, textAlign: TextAlign.center), const SizedBox(height: 16), SizedBox(width: double.infinity, child: ElevatedButton(onPressed: () => Navigator.pop(c), style: AppButton.primary, child: const Text('OK')))]))));
     if (msg.startsWith('Added:')) {
       Future.delayed(const Duration(milliseconds: 1300), () { if (mounted) { try { if (Navigator.canPop(context)) Navigator.pop(context); } catch (_) {} } });
     }

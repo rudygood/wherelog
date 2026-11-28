@@ -453,7 +453,7 @@ class _SingleGeneralTreeState extends State<_SingleGeneralTree> {
     final gen=generals.firstWhere((g)=>g.id==genId, orElse: ()=>const GeneralLocation(name: '')); final genName=gen.name;
     final specs=_specificsForGeneral(genId); final itemCount=_itemCountForGeneral(genId);
     if(itemCount>0 || specs.isNotEmpty){_snack('Cannot delete $genName: has ${specs.length} specifics, $itemCount items'); return;}
-    final confirm=await showDialog<bool>(context: context, builder: (c)=>AlertDialog(insetPadding: const EdgeInsets.symmetric(horizontal: 40, vertical: 24), title: Text('DELETE GENERAL "$genName"?', style: AppText.dialogTitleAlert), content: const Text('General has no specifics and no items. This cannot be undone.'), actions: [TextButton(onPressed: ()=>Navigator.pop(c,false), child: const Text('Cancel')), ElevatedButton(onPressed: ()=>Navigator.pop(c,true), style: ElevatedButton.styleFrom(backgroundColor: AppColors.alert), child: const Text('Delete'))]));
+    final confirm=await showDialog<bool>(context: context, builder: (c)=>AlertDialog(alignment: Alignment.topCenter, insetPadding: EdgeInsets.fromLTRB(40, MediaQuery.of(c).padding.top, 40, 24), titlePadding: const EdgeInsets.fromLTRB(24, 12, 24, 0), title: Text('DELETE GENERAL "$genName"?', style: AppText.dialogTitleAlert), content: const Text('General has no specifics and no items. This cannot be undone.'), actions: [TextButton(onPressed: ()=>Navigator.pop(c,false), child: const Text('Cancel')), ElevatedButton(onPressed: ()=>Navigator.pop(c,true), style: ElevatedButton.styleFrom(backgroundColor: AppColors.alert), child: const Text('Delete'))]));
     if(confirm!=true) return;
     await _locRepo.deleteGeneral(genId);
     setState(()=>{expanded.remove(genId)});
@@ -464,7 +464,7 @@ class _SingleGeneralTreeState extends State<_SingleGeneralTree> {
     final gen=generals.firstWhere((g)=>g.id==genId, orElse: ()=>const GeneralLocation(name: '')); final genName=gen.name;
     final count = _itemCountForSpecific(specId);
     if(count>0){_snack('Cannot delete $genName / $specName: $count items reference it'); return;}
-    final confirm=await showDialog<bool>(context: context, builder: (c)=>AlertDialog(insetPadding: const EdgeInsets.symmetric(horizontal: 40, vertical: 24), title: Text('DELETE SPECIFIC "$genName / $specName"?', style: AppText.dialogTitleAlert), content: const Text('Specific has no items. Delete?'), actions: [TextButton(onPressed: ()=>Navigator.pop(c,false), child: const Text('Cancel')), ElevatedButton(onPressed: ()=>Navigator.pop(c,true), style: ElevatedButton.styleFrom(backgroundColor: AppColors.alert), child: const Text('Delete'))]));
+    final confirm=await showDialog<bool>(context: context, builder: (c)=>AlertDialog(alignment: Alignment.topCenter, insetPadding: EdgeInsets.fromLTRB(40, MediaQuery.of(c).padding.top, 40, 24), titlePadding: const EdgeInsets.fromLTRB(24, 12, 24, 0), title: Text('DELETE SPECIFIC "$genName / $specName"?', style: AppText.dialogTitleAlert), content: const Text('Specific has no items. Delete?'), actions: [TextButton(onPressed: ()=>Navigator.pop(c,false), child: const Text('Cancel')), ElevatedButton(onPressed: ()=>Navigator.pop(c,true), style: ElevatedButton.styleFrom(backgroundColor: AppColors.alert), child: const Text('Delete'))]));
     if(confirm!=true) return;
     await _locRepo.deleteSpecific(specId);
     await _reload();
@@ -539,7 +539,9 @@ class _EntryEditDialogState extends State<_EntryEditDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      insetPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 24),
+      alignment: Alignment.topCenter,
+      insetPadding: EdgeInsets.fromLTRB(12, MediaQuery.of(context).padding.top, 12, 24),
+      titlePadding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
       title: Row(children: [
         Expanded(child: Text(AppText.upper(widget.title), style: AppText.dialogTitle)),
         IconButton(icon: const Icon(Icons.close), onPressed: () => Navigator.pop(context)),

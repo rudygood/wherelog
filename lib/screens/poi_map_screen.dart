@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import '../widgets/app_header.dart';
 import '../widgets/map_view.dart';
+import '../widgets/app_sheet.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart' as ll;
 import 'package:geolocator/geolocator.dart';
@@ -383,11 +384,9 @@ class _PoiMapScreenState extends State<PoiMapScreen> {
       final m = Geolocator.distanceBetween(_currentPos!.latitude, _currentPos!.longitude, lat, lng);
       distStr = '${(m / 1609.34).toStringAsFixed(1)} mi / ${(m / 1000).toStringAsFixed(1)} km away';
     }
-    showModalBottomSheet(
+    showModalTopSheet(
       context: context,
-      builder: (ctx) => Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
+      builder: (ctx, _) => Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -412,7 +411,6 @@ class _PoiMapScreenState extends State<PoiMapScreen> {
             Text('${lat.toStringAsFixed(5)}, ${lng.toStringAsFixed(5)}', style:  TextStyle(fontSize: 11, color: AppColors.textDisabled)),
           ],
         ),
-      ),
     );
   }
 }

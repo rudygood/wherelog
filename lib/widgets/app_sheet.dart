@@ -24,34 +24,39 @@ Future<T?> showModalTopSheet<T>({
     barrierColor: barrierColor,
     transitionDuration: transitionDuration,
     pageBuilder: (ctx, a1, a2) {
+      final mq = MediaQuery.of(ctx);
+      // One top line for every modal dialog: the surface begins
+      // immediately below the safe area, content 12px inside it.
+      // Height fits the content up to the visible space (screen
+      // minus safe top minus keyboard); past that, the sheet's
+      // own scrolling content takes over.
+      final available = mq.size.height - mq.padding.top - mq.viewInsets.bottom - 12;
       return Align(
         alignment: Alignment.topCenter,
         child: Material(
           color: Colors.transparent,
           child: Container(
             margin: EdgeInsets.only(
-              top: 60,
+              top: mq.padding.top,
               left: maxWidth != null ? 0 : 12,
               right: maxWidth != null ? 0 : 12,
             ),
             constraints: BoxConstraints(
               maxWidth: maxWidth ?? double.infinity,
+              maxHeight: available > 0 ? available : mq.size.height,
             ),
             decoration: BoxDecoration(
               color: backgroundColor ?? (maxWidth != null ? AppColors.surface : AppColors.cardSelected),
               borderRadius: BorderRadius.circular(AppRadius.sheet),
             ),
             clipBehavior: Clip.antiAlias,
-            child: SafeArea(
-              bottom: false,
-              child: StatefulBuilder(
-                builder: (ctx2, setModal) {
-                  return Padding(
-                    padding: const EdgeInsets.all(20),
-                    child: builder(ctx2, setModal),
-                  );
-                },
-              ),
+            child: StatefulBuilder(
+              builder: (ctx2, setModal) {
+                return Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
+                  child: builder(ctx2, setModal),
+                );
+              },
             ),
           ),
         ),
