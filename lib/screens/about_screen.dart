@@ -29,7 +29,7 @@ class AboutScreen extends StatefulWidget {
   /// built code — that is the whole point of the stamp: proving
   /// which build is installed.
   static const String appVersion = '1.0.0';
-  static const String appBuild = '94';
+  static const String appBuild = '97';
 
   /// One string, one source of truth: the stamp shown in About
   /// and at the top of the share diagnostic report.
@@ -98,7 +98,7 @@ class _AboutScreenState extends State<AboutScreen> {
 
   Widget _pillLink({required String label, required VoidCallback onTap}) {
     return Align(
-      alignment: Alignment.centerLeft,
+      alignment: Alignment.center,
       child: OutlinedButton(
         onPressed: onTap,
         style: OutlinedButton.styleFrom(
@@ -178,6 +178,8 @@ class _AboutScreenState extends State<AboutScreen> {
             const SizedBox(height: 8),
             // Product page link, right after the attribution.
             _pillLink(label: 'Visit the WhereLog product page', onTap: _openProductPage),
+            const SizedBox(height: 8),
+            _pillLink(label: 'View Privacy Policy', onTap: _openPrivacy),
             AppDivider.blue,
             // Version and build information.
             Align(
@@ -195,7 +197,6 @@ class _AboutScreenState extends State<AboutScreen> {
             _row('Backup format', 'Version ${DataTransfer.backupFormatVersion}'),
             const SizedBox(height: 16),
             // Privacy Policy link.
-            _pillLink(label: 'View Privacy Policy', onTap: _openPrivacy),
             AppDivider.blue,
             Align(
               alignment: Alignment.centerLeft,

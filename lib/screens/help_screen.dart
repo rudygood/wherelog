@@ -280,7 +280,7 @@ class _HelpScreenState extends State<HelpScreen> {
           Padding(
             padding: const EdgeInsets.fromLTRB(10, 8, 10, 0),
             child: Align(
-              alignment: Alignment.centerLeft,
+              alignment: Alignment.center,
               child: OutlinedButton(
                 onPressed: () {
                   Navigator.of(context).push(MaterialPageRoute(

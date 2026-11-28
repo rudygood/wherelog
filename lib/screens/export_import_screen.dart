@@ -563,7 +563,7 @@ class _ExportImportScreenState extends State<ExportImportScreen> {
               labelRight: true,
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(_selection!.fileName, style:  TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
-                const const SizedBox(height: 4),
+                const SizedBox(height: 4),
                 Row(children: [
                   Expanded(child: Text('Exported: ${_fmtExported(_selection!)}', style:  TextStyle(fontSize: 12, color: AppColors.textPrimary))),
                   Text('Format version ${_selection!.formatVersion}', style:  TextStyle(fontSize: 12, color: AppColors.textPrimary)),
@@ -572,7 +572,7 @@ class _ExportImportScreenState extends State<ExportImportScreen> {
                  Text('Current database record counts are shown below beside the backup record counts.', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
               ]),
             ),
-            const const SizedBox(height: 10),
+            const SizedBox(height: 10),
             Row(
               children: [
                 _actionButton(label: 'View\nBackup', color: AppColors.buttonBg, onPressed: _busy ? null : _viewSelected),

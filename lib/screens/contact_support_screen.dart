@@ -62,7 +62,11 @@ class ContactSupportScreen extends StatelessWidget {
   }
 
   Widget _envelopeCard(BuildContext context) {
-    return AspectRatio(
+    final screenWidth = MediaQuery.of(context).size.width;
+    return Center(
+      child: SizedBox(
+        width: screenWidth >= 600 ? (screenWidth - 32) / 3 : null,
+        child: AspectRatio(
       aspectRatio: 0.904,
       child: LayoutBuilder(
         builder: (context, constraints) {
@@ -122,6 +126,8 @@ class ContactSupportScreen extends StatelessWidget {
           );
         },
       ),
+        ),
+      ),
     );
   }
 
@@ -142,12 +148,24 @@ class ContactSupportScreen extends StatelessWidget {
             const SizedBox(height: 16),
             _envelopeCard(context),
             const SizedBox(height: 20),
-            Text('THINGS TO INCLUDE:', style: AppText.dialogSection.copyWith(fontSize: 13)),
-            const SizedBox(height: 4),
-            Text('• What you were doing.', style: AppText.dialog.copyWith(fontSize: 13)),
-            Text('• What happened.', style: AppText.dialog.copyWith(fontSize: 13)),
-            Text('• What you expected.', style: AppText.dialog.copyWith(fontSize: 13)),
-            Text('• App version (automatic)', style: AppText.dialog.copyWith(fontSize: 13)),
+            Align(
+              alignment: MediaQuery.of(context).size.width >= 600
+                  ? Alignment.center
+                  : Alignment.centerLeft,
+              child: Column(
+                crossAxisAlignment: MediaQuery.of(context).size.width >= 600
+                    ? CrossAxisAlignment.center
+                    : CrossAxisAlignment.start,
+                children: [
+                  Text('THINGS TO INCLUDE:', style: AppText.dialogSection.copyWith(fontSize: 13)),
+                  const SizedBox(height: 4),
+                  Text('• What you were doing.', style: AppText.dialog.copyWith(fontSize: 13)),
+                  Text('• What happened.', style: AppText.dialog.copyWith(fontSize: 13)),
+                  Text('• What you expected.', style: AppText.dialog.copyWith(fontSize: 13)),
+                  Text('• App version (automatic)', style: AppText.dialog.copyWith(fontSize: 13)),
+                ],
+              ),
+            ),
             const SizedBox(height: 20),
             Text('PRIVACY', style: AppText.dialogSection.copyWith(fontSize: 13)),
             const SizedBox(height: 4),
