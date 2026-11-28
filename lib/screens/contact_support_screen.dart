@@ -146,9 +146,13 @@ class ContactSupportScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              'If you have questions, feedback, or a problem to report — we would like to hear it.',
-              style: AppText.dialog,
+            SizedBox(
+              width: double.infinity,
+              child: Text(
+                'If you have questions, feedback, or a problem to report —\nwe would like to hear it.',
+                textAlign: TextAlign.center,
+                style: AppText.dialog.copyWith(fontSize: 13),
+              ),
             ),
             const SizedBox(height: 16),
             _envelopeCard(context),
