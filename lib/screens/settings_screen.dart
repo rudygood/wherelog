@@ -228,7 +228,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   builder: (_) => AlertDialog(
                     backgroundColor: AppColors.card,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppBorder.radius), side: AppBorder.side),
-                    title:  Text('Turn off delete confirmation?', style: AppText.dialogTitle),
+                    insetPadding: const EdgeInsets.symmetric(horizontal: 40, vertical: 24),
+        title:  Text('TURN OFF DELETE CONFIRMATION?', style: AppText.dialogTitle),
                     content:  Text('If off, items are deleted immediately with no undo.', style: AppText.dialogAlert),
                     actions: [
                       TextButton(onPressed: ()=>Navigator.pop(context,false), child: const Text('Cancel')),

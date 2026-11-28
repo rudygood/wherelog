@@ -61,7 +61,6 @@ class _NotesSectionState extends State<NotesSection> {
 
     final result = await showModalTopSheet<String>(
       context: context,
-      maxWidth: 600,
       backgroundColor: AppColors.surface,
       builder: (c, _) {
         return Column(
@@ -70,7 +69,7 @@ class _NotesSectionState extends State<NotesSection> {
           children: [
             Row(
               children: [
-                 Text('Edit Notes', style: AppText.dialogTitle),
+                 Text('EDIT NOTES', style: AppText.dialogTitle),
                 const Spacer(),
                 IconButton(icon: const Icon(Icons.close), onPressed: () => Navigator.pop(c)),
               ],

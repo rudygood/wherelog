@@ -313,7 +313,8 @@ class _RequiredSectionState extends State<RequiredSection> {
     return showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title:  Text('Capitalization differs', style: AppText.dialogTitle),
+        insetPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 24),
+        title:  Text('CAPITALIZATION DIFFERS', style: AppText.dialogTitle),
         content: Text('"$typed" matches the existing "$stored" except for capitalization.',
             style: AppText.dialog),
         actions: [
@@ -332,7 +333,8 @@ class _RequiredSectionState extends State<RequiredSection> {
     return showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title:  Text('Change capitalization', style: AppText.dialogTitle),
+        insetPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 24),
+        title:  Text('CHANGE CAPITALIZATION', style: AppText.dialogTitle),
         content: Text(
             'Change "$anchor" to "$text"? Only the capitalization is different; every item filed under it keeps the new spelling.',
             style: AppText.dialog),
@@ -356,7 +358,8 @@ class _RequiredSectionState extends State<RequiredSection> {
     return showDialog<String>(
       context: context,
       builder: (c) => AlertDialog(
-        title:  Text('Rename or add?', style: AppText.dialogTitle),
+        insetPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 24),
+        title:  Text('RENAME OR ADD?', style: AppText.dialogTitle),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -626,7 +629,7 @@ class _GeneralSpecificPickerSheetState extends State<_GeneralSpecificPickerSheet
         padding: const EdgeInsets.all(16),
         child: Column(children: [
           Row(children: [
-            Text(widget.title, style: AppText.dialogTitle),
+            Text(AppText.upper(widget.title), style: AppText.dialogTitle),
             const Spacer(),
             IconButton(icon: const Icon(Icons.close), onPressed: () => Navigator.pop(context))
           ]),

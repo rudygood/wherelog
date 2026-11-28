@@ -217,7 +217,8 @@ class _InventoryAddScreenState extends State<InventoryAddScreen> {
     final result = await showDialog<String>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Edit Notes'),
+        insetPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 24),
+        title: Row(children: [Expanded(child: Text('EDIT NOTES', style: AppText.dialogTitle)), IconButton(icon: const Icon(Icons.close), onPressed: () => Navigator.pop(c))]),
         content: TextField(controller: tempCtrl, textCapitalization: TextCapitalization.sentences, minLines: 4, maxLines: 8),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c), child: const Text('Cancel')),

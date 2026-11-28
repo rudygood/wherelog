@@ -383,7 +383,7 @@ class _HomeScreenState extends State<HomeScreen>
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Text('Import Places', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                      Row(children: [Expanded(child: Text('IMPORT PLACES', style: AppText.dialogTitle)), IconButton(icon: Icon(Icons.close), onPressed: () => Navigator.pop(ctx))]),
                       SizedBox(height: 12),
                       if (_pendingImports.isNotEmpty) ...[
                         Container(
@@ -872,7 +872,8 @@ class _HomeScreenState extends State<HomeScreen>
     await showDialog<void>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Share diagnostics'),
+        insetPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 24),
+        title: Row(children: [Expanded(child: Text('SHARE DIAGNOSTICS', style: AppText.dialogTitle)), IconButton(icon: const Icon(Icons.close), onPressed: () => Navigator.pop(c))]),
         content: SizedBox(
           width: double.maxFinite,
           child: TextField(
@@ -1726,7 +1727,6 @@ class _HomeScreenState extends State<HomeScreen>
 
     showModalTopSheet(
       context: context,
-      maxWidth: 420,
       builder: (c, setModal) {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1819,7 +1819,6 @@ class _HomeScreenState extends State<HomeScreen>
     String? selectedBin;
     final confirmed = await showModalTopSheet<bool>(
       context: context,
-      maxWidth: 420,
       builder: (c, setModal) {
         final bins = selectedPlace == null
             ? <String>[]
@@ -1832,8 +1831,7 @@ class _HomeScreenState extends State<HomeScreen>
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('MOVE ${currentSelected.length} ITEMS',
-                  style: AppText.dialogTitle),
+              Row(children: [Expanded(child: Text('MOVE ${currentSelected.length} ITEMS', style: AppText.dialogTitle)), IconButton(icon: Icon(Icons.close), onPressed: () => Navigator.pop(c, false))]),
               SizedBox(height: 16),
               DropdownButtonFormField<String>(
                   decoration: InputDecoration(labelText: 'Place', border: OutlineInputBorder()),
@@ -1921,7 +1919,7 @@ class _HomeScreenState extends State<HomeScreen>
         return Column(mainAxisSize: MainAxisSize.min, children: [
           Icon(Icons.warning_amber_rounded, size: 48, color: AppColors.alert),
           SizedBox(height: 12),
-          Text('Delete ${currentSelected.length} items?',
+          Text('DELETE ${currentSelected.length} ITEMS?',
               style: AppText.dialogTitleAlert),
           SizedBox(height: 8),
           Text('This cannot be undone.', style: AppText.dialogAlert),

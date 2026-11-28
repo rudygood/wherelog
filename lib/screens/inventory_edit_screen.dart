@@ -139,7 +139,8 @@ class _InventoryEditScreenState extends State<InventoryEditScreen> {
     final res = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Discard changes?'),
+        insetPadding: const EdgeInsets.symmetric(horizontal: 40, vertical: 24),
+        title: Text('DISCARD CHANGES?', style: AppText.dialogTitle),
         content: const Text('You have unsaved changes. Discard them and leave?'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Keep Editing')),
@@ -325,7 +326,8 @@ class _InventoryEditScreenState extends State<InventoryEditScreen> {
     final result = await showDialog<String>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Edit Notes'),
+        insetPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 24),
+        title: Row(children: [Expanded(child: Text('EDIT NOTES', style: AppText.dialogTitle)), IconButton(icon: const Icon(Icons.close), onPressed: () => Navigator.pop(c))]),
         content: TextField(controller: tempCtrl, textCapitalization: TextCapitalization.sentences, minLines: 4, maxLines: 8),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c), child: const Text('Cancel')),

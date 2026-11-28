@@ -245,7 +245,8 @@ class _ExportImportScreenState extends State<ExportImportScreen> {
     final chosen = await showDialog<File>(context: context, builder: (c) => AlertDialog(
       backgroundColor: AppColors.card,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppBorder.radius), side: AppBorder.side),
-      title:  Text('Auto-Backups', style: AppText.dialogTitle),
+      insetPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 24),
+      title: Row(children: [Expanded(child: Text('AUTO-BACKUPS', style: AppText.dialogTitle)), IconButton(icon: const Icon(Icons.close), onPressed: () => Navigator.pop(c))]),
       content: SizedBox(
         width: double.maxFinite,
         child: ConstrainedBox(
@@ -333,7 +334,8 @@ class _ExportImportScreenState extends State<ExportImportScreen> {
     final confirm = await showDialog<bool>(context: context, builder: (c)=>AlertDialog(
       backgroundColor: AppColors.card,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppBorder.radius), side: AppBorder.side),
-      title:  Text('Confirm Restore - Overwrite', style: AppText.dialogTitleAlert),
+      insetPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 24),
+      title:  Text('CONFIRM RESTORE - OVERWRITE', style: AppText.dialogTitleAlert),
       content: Text('Restore will DELETE current:\nStorage Item: $_cStorageItems, Inventory Items: $_cInventoryItems, Place of Interest: $_cPoiItems, General Location: $_cGenerals\n\nAnd REPLACE with this backup:\n${sel.fileName}\nExported: ${_fmtExported(sel)}\nStorage Item: ${sel.countOf('storageItems')}, Inventory Items: ${sel.countOf('inventoryItems')}, Place of Interest: ${sel.countOf('poiItems')}, General Location: ${sel.countOf('generals')}, Photos: ${sel.photoCount}\n\n$autoNote', style: const TextStyle(fontSize: 12)),
       actions: [TextButton(onPressed: ()=>Navigator.pop(c,false), child: const Text('Cancel')), ElevatedButton(onPressed: ()=>Navigator.pop(c,true), style: AppButton.primary.copyWith(backgroundColor: WidgetStateProperty.all(AppColors.alert)), child: const Text('Yes, Restore'))],
     ));
@@ -436,7 +438,8 @@ class _ExportImportScreenState extends State<ExportImportScreen> {
     showDialog<void>(context: context, builder: (c) => AlertDialog(
       backgroundColor: AppColors.card,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppBorder.radius), side: AppBorder.side),
-      title:  Text('More Information', style: AppText.dialogTitle),
+      insetPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 24),
+      title: Row(children: [Expanded(child: Text('MORE INFORMATION', style: AppText.dialogTitle)), IconButton(icon: const Icon(Icons.close), onPressed: () => Navigator.pop(c))]),
       content: const SingleChildScrollView(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text('Export', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
         SizedBox(height: 4),

@@ -186,7 +186,8 @@ class _PhotoDetailsSectionState extends State<PhotoDetailsSection> with WidgetsB
       builder: (c) => AlertDialog(
         backgroundColor: AppColors.card,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppBorder.radius), side: AppBorder.side),
-        title:  Text('Clipboard contents', style: AppText.dialogTitle),
+        insetPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 24),
+        title: Row(children: [Expanded(child: Text('CLIPBOARD CONTENTS', style: AppText.dialogTitle)), IconButton(icon: const Icon(Icons.close), onPressed: () => Navigator.pop(c))]),
         content: SingleChildScrollView(child: SelectableText(report, style: const TextStyle(fontSize: 12, fontFamily: 'monospace'))),
         actions: [TextButton(onPressed: () => Navigator.pop(c), child: const Text('Close'))],
       ),
@@ -412,7 +413,8 @@ class _PhotoDetailsSectionState extends State<PhotoDetailsSection> with WidgetsB
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title:  Text('Remove Photo?', style: AppText.dialogTitleAlert),
+        insetPadding: const EdgeInsets.symmetric(horizontal: 40, vertical: 24),
+        title:  Text('REMOVE PHOTO?', style: AppText.dialogTitleAlert),
         content: const Text('This will delete the photo from this entry. This cannot be undone.'),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.button)),
         actions: [

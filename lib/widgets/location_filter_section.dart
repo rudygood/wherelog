@@ -219,7 +219,7 @@ class _GeneralPickerSheetState extends State<_GeneralPickerSheet> {
         padding: EdgeInsets.all(16),
         child: Column(children: [
           Row(children: [
-            Text(widget.title, style: AppText.dialogTitle),
+            Text(AppText.upper(widget.title), style: AppText.dialogTitle),
             Spacer(),
             IconButton(icon: Icon(Icons.close), onPressed: () => Navigator.pop(context))
           ]),
@@ -283,7 +283,7 @@ class _SpecificPickerSheetState extends State<_SpecificPickerSheet> {
         padding: EdgeInsets.all(16),
         child: Column(children: [
           Row(children: [
-            Text(widget.title, style: AppText.dialogTitle),
+            Text(AppText.upper(widget.title), style: AppText.dialogTitle),
             Spacer(),
             IconButton(icon: Icon(Icons.close), onPressed: () => Navigator.pop(context))
           ]),

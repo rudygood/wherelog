@@ -177,7 +177,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           borderRadius: BorderRadius.circular(AppBorder.radius),
           side: AppBorder.side,
         ),
-        title: const Text('Stop showing this intro at app start up?'),
+        insetPadding: const EdgeInsets.symmetric(horizontal: 40, vertical: 24),
+        title: Text('STOP SHOWING THIS INTRO AT APP START UP?', style: AppText.dialogTitle),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(c).pop(false),

@@ -391,7 +391,7 @@ class _PoiMapScreenState extends State<PoiMapScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(poi['name']?.toString() ?? 'POI', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            Text(poi['name']?.toString() ?? 'POI', style: AppText.dialogTitle),
             if (poi['address'] != null && poi['address'].toString().isNotEmpty) ...[
               const SizedBox(height: 4),
               Text(poi['address'].toString(), style:  TextStyle(color: AppColors.textDisabled)),

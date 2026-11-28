@@ -369,6 +369,12 @@ class AppTheme {
         focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(AppBorder.radius), borderSide: BorderSide(color: AppColors.textPrimary, width: 1)),
         disabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(AppBorder.radius), borderSide: BorderSide(color: AppColors.border.withOpacity(0.5), width: 1)),
       ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: AppColors.card,
+        surfaceTintColor: Colors.transparent,
+        titleTextStyle: AppText.dialogTitle,
+        contentTextStyle: AppText.dialog,
+      ),
     );
   }
 
