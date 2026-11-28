@@ -228,19 +228,30 @@ final class WhereLogIosBridge: NSObject, UIDocumentPickerDelegate {
 
   // MARK: - Clipboard image (mirror of the Android channel)
 
-  /// The button's promise is "paste will succeed", so judge by
-  /// the pasteboard's declared image content first, then by the
-  /// type list, without reading any image bytes here.
+  /// The button's promise is "paste will succeed". Judge from
+  /// pasteboard metadata only — hasImages and the declared type
+  /// list — never by reading items or bytes here. This check
+  /// runs when an edit screen opens, and reading the pasteboard's
+  /// contents at that moment makes iOS ask for paste permission
+  /// before the user has chosen to paste anything. The actual
+  /// bytes are read in clipboardImageData(), which runs only
+  /// when the user taps the Clipboard button.
   private func clipboardHasImage() -> Bool {
     let pasteboard = UIPasteboard.general
     if pasteboard.hasImages { return true }
     let imageTypes: Set<String> = [
       "public.image", "public.png", "public.jpeg", "public.heic",
-      "public.heif", "com.compuserve.gif", "org.webmproject.webp",
-      "public.bmp", "com.microsoft.bmp",
+      "public.heif", "public.tiff", "com.compuserve.gif",
+      "org.webmproject.webp", "public.bmp", "com.microsoft.bmp",
+      "com.apple.uikit.image",
     ]
-    for item in pasteboard.items {
-      for type in item.keys where imageTypes.contains(type) {
+    for type in pasteboard.types {
+      if imageTypes.contains(type) { return true }
+      let lower = type.lowercased()
+      if lower.contains("image") || lower.contains("jpeg") ||
+        lower.contains("png") || lower.contains("heic") ||
+        lower.contains("tiff") || lower.contains("gif") ||
+        lower.contains("webp") || lower.contains("bmp") {
         return true
       }
     }

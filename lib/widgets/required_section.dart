@@ -394,7 +394,21 @@ class _RequiredSectionState extends State<RequiredSection> {
     required List<String> existing,
   }) {
     final filter = controller.text.toLowerCase().trim();
-    final filtered = filter.isEmpty ? existing : existing.where((e) => e.toLowerCase().contains(filter)).toList();
+    final List<String> filtered;
+    if (filter.isEmpty) {
+      filtered = existing;
+    } else {
+      // Whole-name prefix matches first, then names where a
+      // later word starts with the typed letters ("Bin" finds
+      // "Red Bin #1") — never letters buried inside a word.
+      final prefix = existing.where((e) => e.toLowerCase().startsWith(filter)).toList();
+      final wordStart = existing.where((e) {
+        final lower = e.toLowerCase();
+        if (lower.startsWith(filter)) return false;
+        return lower.split(RegExp(r'[^a-z0-9]+')).any((w) => w.startsWith(filter));
+      }).toList();
+      filtered = [...prefix, ...wordStart];
+    }
     final showDropdown = focusNode.hasFocus && filtered.isNotEmpty;
     final action = _actionFor(controller, existing, isTier1);
     final IconData actionIcon;
