@@ -377,7 +377,7 @@ class _HomeScreenState extends State<HomeScreen>
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Row(children: [Expanded(child: Text('IMPORT PLACES', style: AppText.dialogTitle)), IconButton(icon: Icon(Icons.close), onPressed: () => Navigator.pop(ctx))]),
+                      AppDialog.header('IMPORT PLACES', () => Navigator.pop(ctx)),
                       SizedBox(height: 12),
                       if (_pendingImports.isNotEmpty) ...[
                         Container(
@@ -862,10 +862,9 @@ class _HomeScreenState extends State<HomeScreen>
     await showDialog<void>(
       context: context,
       builder: (c) => AlertDialog(
-        alignment: Alignment.topCenter,
-        insetPadding: EdgeInsets.fromLTRB(12, MediaQuery.of(c).padding.top, 12, 24),
-        titlePadding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
-        title: Row(children: [Expanded(child: Text('SHARE DIAGNOSTICS', style: AppText.dialogTitle)), IconButton(icon: const Icon(Icons.close), onPressed: () => Navigator.pop(c))]),
+        insetPadding: AppDialog.inset(c, fullWidth: true),
+        titlePadding: AppDialog.titlePadding,
+        title: AppDialog.header('SHARE DIAGNOSTICS', () => Navigator.pop(c)),
         content: SizedBox(
           width: double.maxFinite,
           child: TextField(
@@ -1724,11 +1723,7 @@ class _HomeScreenState extends State<HomeScreen>
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Row(children: [
-              Text(AppText.upper('Filter & Sort'), style: AppText.dialogTitle),
-              Spacer(),
-              IconButton(icon: Icon(Icons.close), onPressed: () => Navigator.pop(c))
-            ]),
+            AppDialog.header(AppText.upper('Filter & Sort'), () => Navigator.pop(c)),
             SizedBox(height: 16),
             LocationFilterSection(
               data: _locationData,
@@ -1823,7 +1818,7 @@ class _HomeScreenState extends State<HomeScreen>
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(children: [Expanded(child: Text('MOVE ${currentSelected.length} ITEMS', style: AppText.dialogTitle)), IconButton(icon: Icon(Icons.close), onPressed: () => Navigator.pop(c, false))]),
+              AppDialog.header('MOVE ${currentSelected.length} ITEMS', () => Navigator.pop(c)),
               SizedBox(height: 16),
               DropdownButtonFormField<String>(
                   decoration: InputDecoration(labelText: 'General Area (required)', hintText: 'e.g. Garage, Attic', border: OutlineInputBorder()),
@@ -1835,7 +1830,7 @@ class _HomeScreenState extends State<HomeScreen>
                       })),
               SizedBox(height: 12),
               DropdownButtonFormField<String>(
-                  decoration: InputDecoration(labelText: 'Specific Area (optional)', hintText: 'e.g. Bin 1, Shelf A (optional)', border: OutlineInputBorder()),
+                  decoration: InputDecoration(labelText: 'Specific Area (optional)', hintText: 'e.g. Bin 1, Shelf A', border: OutlineInputBorder()),
                   value: selectedBin,
                   items: bins.map((b) => DropdownMenuItem(value: b, child: Text(b))).toList(),
                   onChanged: (v) => setModal(() => selectedBin = v)),

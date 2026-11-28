@@ -84,6 +84,43 @@ class AppRadius {
   static const input = 10.0; // unified with button
 }
 
+/// The dialog template rules, in one place. Every modal dialog
+/// fills three zones — header (caps title + close), body (the
+/// only part that scrolls), actions (pinned at the bottom) —
+/// on a surface that begins immediately below the safe area
+/// with content 12px inside it. Data dialogs (enter/pick/read/
+/// inspect) are full width; button-only responses use the one
+/// narrower width. The theme carries the static defaults
+/// (styles, shape, top-center alignment); this helper computes
+/// the runtime parts (safe-area top, keyboard-aware cap).
+class AppDialog {
+  static const double fullWidthInset = 12;
+  static const double narrowInset = 40;
+  static const double contentTopPad = 12;
+  static const EdgeInsets titlePadding = EdgeInsets.fromLTRB(24, contentTopPad, 24, 0);
+
+  static EdgeInsets inset(BuildContext context, {required bool fullWidth}) {
+    final h = fullWidth ? fullWidthInset : narrowInset;
+    return EdgeInsets.fromLTRB(h, MediaQuery.of(context).padding.top, h, 24);
+  }
+
+  /// Height available to a modal surface: screen minus the safe
+  /// top minus the keyboard, with a small bottom breathing gap.
+  static double maxHeight(BuildContext context) {
+    final mq = MediaQuery.of(context);
+    final available = mq.size.height - mq.padding.top - mq.viewInsets.bottom - 12;
+    return available > 0 ? available : mq.size.height;
+  }
+
+  /// The header zone: caps title left, close X right.
+  static Widget header(String title, VoidCallback onClose) {
+    return Row(children: [
+      Expanded(child: Text(title, style: AppText.dialogTitle)),
+      IconButton(icon: const Icon(Icons.close), onPressed: onClose),
+    ]);
+  }
+}
+
 class AppSize {
   static const double fieldHeight = 36.0;
   static const double buttonHeight = 36.0;
@@ -370,6 +407,7 @@ class AppTheme {
         disabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(AppBorder.radius), borderSide: BorderSide(color: AppColors.border.withOpacity(0.5), width: 1)),
       ),
       dialogTheme: DialogThemeData(
+        alignment: Alignment.topCenter,
         backgroundColor: AppColors.card,
         surfaceTintColor: Colors.transparent,
         titleTextStyle: AppText.dialogTitle,
@@ -465,6 +503,7 @@ class AppTheme {
         disabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(AppBorder.radius), borderSide: BorderSide(color: AppColors.border.withOpacity(0.5), width: 1)),
       ),
       dialogTheme: DialogThemeData(
+        alignment: Alignment.topCenter,
         backgroundColor: AppColors.card,
         surfaceTintColor: Colors.transparent,
         titleTextStyle: AppText.dialogTitle,

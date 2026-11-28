@@ -177,9 +177,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           borderRadius: BorderRadius.circular(AppBorder.radius),
           side: AppBorder.side,
         ),
-        alignment: Alignment.topCenter,
-        insetPadding: EdgeInsets.fromLTRB(40, MediaQuery.of(c).padding.top, 40, 24),
-        titlePadding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
+        insetPadding: AppDialog.inset(c, fullWidth: false),
+        titlePadding: AppDialog.titlePadding,
         title: Text('STOP SHOWING THIS INTRO AT APP START UP?', style: AppText.dialogTitle),
         actions: [
           TextButton(

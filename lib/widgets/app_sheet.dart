@@ -30,7 +30,7 @@ Future<T?> showModalTopSheet<T>({
       // Height fits the content up to the visible space (screen
       // minus safe top minus keyboard); past that, the sheet's
       // own scrolling content takes over.
-      final available = mq.size.height - mq.padding.top - mq.viewInsets.bottom - 12;
+      final available = AppDialog.maxHeight(ctx);
       return Align(
         alignment: Alignment.topCenter,
         child: Material(

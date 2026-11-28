@@ -49,8 +49,7 @@ class _InventoryEditScreenState extends State<InventoryEditScreen> {
     showDialog(
       context: context,
       builder: (c) => Dialog(
-        alignment: Alignment.topCenter,
-        insetPadding: EdgeInsets.fromLTRB(40, MediaQuery.of(c).padding.top, 40, 24),
+        insetPadding: AppDialog.inset(c, fullWidth: false),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.sheet)),
         child: Padding(
           padding: const EdgeInsets.all(20),
@@ -141,9 +140,8 @@ class _InventoryEditScreenState extends State<InventoryEditScreen> {
     final res = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        alignment: Alignment.topCenter,
-        insetPadding: EdgeInsets.fromLTRB(40, MediaQuery.of(c).padding.top, 40, 24),
-        titlePadding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
+        insetPadding: AppDialog.inset(c, fullWidth: false),
+        titlePadding: AppDialog.titlePadding,
         title: Text('DISCARD CHANGES?', style: AppText.dialogTitle),
         content: const Text('You have unsaved changes. Discard them and leave?'),
         actions: [
@@ -330,9 +328,8 @@ class _InventoryEditScreenState extends State<InventoryEditScreen> {
     final result = await showDialog<String>(
       context: context,
       builder: (c) => AlertDialog(
-        alignment: Alignment.topCenter,
-        insetPadding: EdgeInsets.fromLTRB(12, MediaQuery.of(c).padding.top, 12, 24),
-        titlePadding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
+        insetPadding: AppDialog.inset(c, fullWidth: true),
+        titlePadding: AppDialog.titlePadding,
         title: Row(children: [Expanded(child: Text('EDIT NOTES', style: AppText.dialogTitle)), IconButton(icon: const Icon(Icons.close), onPressed: () => Navigator.pop(c))]),
         content: TextField(controller: tempCtrl, textCapitalization: TextCapitalization.sentences, minLines: 4, maxLines: 8),
         actions: [

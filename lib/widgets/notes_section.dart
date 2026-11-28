@@ -67,13 +67,7 @@ class _NotesSectionState extends State<NotesSection> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                 Text('EDIT NOTES', style: AppText.dialogTitle),
-                const Spacer(),
-                IconButton(icon: const Icon(Icons.close), onPressed: () => Navigator.pop(c)),
-              ],
-            ),
+            AppDialog.header('EDIT NOTES', () => Navigator.pop(c)),
             const SizedBox(height: 8),
             Flexible(
               child: TextField(

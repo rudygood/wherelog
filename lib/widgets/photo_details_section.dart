@@ -186,10 +186,9 @@ class _PhotoDetailsSectionState extends State<PhotoDetailsSection> with WidgetsB
       builder: (c) => AlertDialog(
         backgroundColor: AppColors.card,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppBorder.radius), side: AppBorder.side),
-        alignment: Alignment.topCenter,
-        insetPadding: EdgeInsets.fromLTRB(12, MediaQuery.of(c).padding.top, 12, 24),
-        titlePadding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
-        title: Row(children: [Expanded(child: Text('CLIPBOARD CONTENTS', style: AppText.dialogTitle)), IconButton(icon: const Icon(Icons.close), onPressed: () => Navigator.pop(c))]),
+        insetPadding: AppDialog.inset(c, fullWidth: true),
+        titlePadding: AppDialog.titlePadding,
+        title: AppDialog.header('CLIPBOARD CONTENTS', () => Navigator.pop(c)),
         content: SingleChildScrollView(child: SelectableText(report, style: const TextStyle(fontSize: 12, fontFamily: 'monospace'))),
         actions: [TextButton(onPressed: () => Navigator.pop(c), child: const Text('Close'))],
       ),
@@ -415,9 +414,8 @@ class _PhotoDetailsSectionState extends State<PhotoDetailsSection> with WidgetsB
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        alignment: Alignment.topCenter,
-        insetPadding: EdgeInsets.fromLTRB(40, MediaQuery.of(ctx).padding.top, 40, 24),
-        titlePadding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
+        insetPadding: AppDialog.inset(ctx, fullWidth: false),
+        titlePadding: AppDialog.titlePadding,
         title:  Text('REMOVE PHOTO?', style: AppText.dialogTitleAlert),
         content: const Text('This will delete the photo from this entry. This cannot be undone.'),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.button)),

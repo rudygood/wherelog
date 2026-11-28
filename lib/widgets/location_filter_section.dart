@@ -208,11 +208,7 @@ class _GeneralPickerSheetState extends State<_GeneralPickerSheet> {
   Widget build(BuildContext context) {
     final filtered = widget.existing.where((e) => filter.isEmpty || e.toLowerCase().contains(filter.toLowerCase())).toList();
     return Column(mainAxisSize: MainAxisSize.min, children: [
-          Row(children: [
-            Text(AppText.upper(widget.title), style: AppText.dialogTitle),
-            Spacer(),
-            IconButton(icon: Icon(Icons.close), onPressed: () => Navigator.pop(context))
-          ]),
+          AppDialog.header(AppText.upper(widget.title), () => Navigator.pop(context)),
           TextField(
             controller: searchController,
             decoration: InputDecoration(
@@ -262,11 +258,7 @@ class _SpecificPickerSheetState extends State<_SpecificPickerSheet> {
   Widget build(BuildContext context) {
     final filtered = widget.existing.where((e) => filter.isEmpty || e.toLowerCase().contains(filter.toLowerCase())).toList();
     return Column(mainAxisSize: MainAxisSize.min, children: [
-          Row(children: [
-            Text(AppText.upper(widget.title), style: AppText.dialogTitle),
-            Spacer(),
-            IconButton(icon: Icon(Icons.close), onPressed: () => Navigator.pop(context))
-          ]),
+          AppDialog.header(AppText.upper(widget.title), () => Navigator.pop(context)),
           TextField(
             controller: searchController,
             decoration: InputDecoration(

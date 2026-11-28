@@ -310,9 +310,8 @@ class _RequiredSectionState extends State<RequiredSection> {
     return showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        alignment: Alignment.topCenter,
-        insetPadding: EdgeInsets.fromLTRB(12, MediaQuery.of(c).padding.top, 12, 24),
-        titlePadding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
+        insetPadding: AppDialog.inset(c, fullWidth: true),
+        titlePadding: AppDialog.titlePadding,
         title:  Text('CAPITALIZATION DIFFERS', style: AppText.dialogTitle),
         content: Text('"$typed" matches the existing "$stored" except for capitalization.',
             style: AppText.dialog),
@@ -332,9 +331,8 @@ class _RequiredSectionState extends State<RequiredSection> {
     return showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        alignment: Alignment.topCenter,
-        insetPadding: EdgeInsets.fromLTRB(12, MediaQuery.of(c).padding.top, 12, 24),
-        titlePadding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
+        insetPadding: AppDialog.inset(c, fullWidth: true),
+        titlePadding: AppDialog.titlePadding,
         title:  Text('CHANGE CAPITALIZATION', style: AppText.dialogTitle),
         content: Text(
             'Change "$anchor" to "$text"? Only the capitalization is different; every item filed under it keeps the new spelling.',
@@ -359,9 +357,8 @@ class _RequiredSectionState extends State<RequiredSection> {
     return showDialog<String>(
       context: context,
       builder: (c) => AlertDialog(
-        alignment: Alignment.topCenter,
-        insetPadding: EdgeInsets.fromLTRB(12, MediaQuery.of(c).padding.top, 12, 24),
-        titlePadding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
+        insetPadding: AppDialog.inset(c, fullWidth: true),
+        titlePadding: AppDialog.titlePadding,
         title:  Text('RENAME OR ADD?', style: AppText.dialogTitle),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -582,7 +579,7 @@ class _RequiredSectionState extends State<RequiredSection> {
         buildLocationField(
           controller: widget.specificController,
           focusNode: widget.specificFocus,
-          hint: 'e.g. Bin 1, Shelf A (optional)',
+          hint: 'e.g. Bin 1, Shelf A',
           isTier1: false,
           enabled: widget.generalController.text.trim().isNotEmpty,
           onPickerTap: openSpecificPicker,
@@ -638,11 +635,7 @@ class _GeneralSpecificPickerSheetState extends State<_GeneralSpecificPickerSheet
   Widget build(BuildContext context) {
     final filtered = widget.existing.where((e) => filter.isEmpty || e.toLowerCase().contains(filter.toLowerCase())).toList();
     return Column(mainAxisSize: MainAxisSize.min, children: [
-          Row(children: [
-            Text(AppText.upper(widget.title), style: AppText.dialogTitle),
-            const Spacer(),
-            IconButton(icon: const Icon(Icons.close), onPressed: () => Navigator.pop(context))
-          ]),
+          AppDialog.header(AppText.upper(widget.title), () => Navigator.pop(context)),
           TextField(
             controller: searchController,
             decoration: InputDecoration(
