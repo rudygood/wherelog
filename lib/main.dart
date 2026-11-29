@@ -1243,12 +1243,12 @@ class _HomeScreenState extends State<HomeScreen>
               padding: EdgeInsets.only(top: 4),
               child: Row(
                 children: [
-                  Text('Filter: $filterDisplay', style: TextStyle(fontSize: 12, color: AppColors.textSecondary, fontWeight: FontWeight.w600)),
-                  SizedBox(width: 8),
                   _clearPill('Clear Filter', () => setState(() {
                     _filterGeneralMap[_currentTabName] = 'All';
                     _filterSpecificMap[_currentTabName] = null;
                   })),
+                  SizedBox(width: 8),
+                  Text('Filter: $filterDisplay', style: TextStyle(fontSize: 12, color: AppColors.textSecondary, fontWeight: FontWeight.w600)),
                 ],
               ),
             ),
@@ -1395,11 +1395,11 @@ class _HomeScreenState extends State<HomeScreen>
               // calculation (review round R1 — the red X from items 6c
               // and 7 is retired on both lines).
               child: Row(children: [
+                _clearPill('Clear', () => setState(() { currentLat = null; currentLng = null; })),
+                SizedBox(width: 8),
                 ImageIcon(AssetImage('assets/icon/calc_distance_icon.png'), size: 16, color: AppColors.textSecondary),
                 SizedBox(width: 4),
                 Text('from: ${currentLat!.toStringAsFixed(4)}, ${currentLng!.toStringAsFixed(4)}', style: AppText.dialog),
-                SizedBox(width: 8),
-                _clearPill('Clear', () => setState(() { currentLat = null; currentLng = null; })),
               ])),
           Expanded(
             child: ListView.builder(
