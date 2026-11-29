@@ -563,12 +563,12 @@ class _EntryEditDialogState extends State<_EntryEditDialog> {
         ),
       ),
       actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
         ElevatedButton(
           onPressed: widget.canDelete ? () => Navigator.pop(context, (delete: true, name: '')) : null,
           style: ElevatedButton.styleFrom(backgroundColor: AppColors.alert, foregroundColor: AppColors.white, disabledBackgroundColor: AppColors.buttonBgDisabled, disabledForegroundColor: AppColors.whiteDim),
           child: const Text('Delete'),
         ),
-        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
         ElevatedButton(onPressed: () => Navigator.pop(context, (delete: false, name: _ctrl.text)), style: AppButton.primary, child:  Text('Update', style: AppText.buttonPrimary)),
       ],
     );
