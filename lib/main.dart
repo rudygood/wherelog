@@ -1243,7 +1243,7 @@ class _HomeScreenState extends State<HomeScreen>
               padding: EdgeInsets.only(top: 4),
               child: Row(
                 children: [
-                  _clearPill('Clear Filter', () => setState(() {
+                  _clearPill('Clear', () => setState(() {
                     _filterGeneralMap[_currentTabName] = 'All';
                     _filterSpecificMap[_currentTabName] = null;
                   })),
@@ -1313,7 +1313,10 @@ class _HomeScreenState extends State<HomeScreen>
     return Container(
       color: AppColors.surface,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      child: Row(children: [
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(children: [
         Expanded(child: Text(text, style: AppText.countBar, overflow: TextOverflow.ellipsis)),
         IconButton(
           icon: ImageIcon(AssetImage('assets/icon/calc_distance_icon.png'), size: 29, color: AppColors.textPrimary),
@@ -1366,7 +1369,20 @@ class _HomeScreenState extends State<HomeScreen>
               tooltip: 'Search places',
           onPressed: () => setState(() => _searchMode = true),
         ),
-      ]),
+          ]),
+          if (currentLat != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Row(children: [
+                _clearPill('Clear', () => setState(() { currentLat = null; currentLng = null; })),
+                const SizedBox(width: 8),
+                ImageIcon(AssetImage('assets/icon/calc_distance_icon.png'), size: 16, color: AppColors.textSecondary),
+                const SizedBox(width: 4),
+                Text('from: ${currentLat!.toStringAsFixed(4)}, ${currentLng!.toStringAsFixed(4)}', style: AppText.dialog),
+              ]),
+            ),
+        ],
+      ),
     );
   }
 
@@ -1386,21 +1402,6 @@ class _HomeScreenState extends State<HomeScreen>
                                     child: Column(
         children: [
           _buildPoiTopBar(),
-          if (currentLat != null)
-            Padding(
-              padding: EdgeInsets.fromLTRB(12, 8, 12, 0),
-              // Below the icon bar, filter-line style (cosmetics round,
-              // item 6): the distance button's own icon instead of the
-              // word 'Distance'; the pill after the coords clears the
-              // calculation (review round R1 — the red X from items 6c
-              // and 7 is retired on both lines).
-              child: Row(children: [
-                _clearPill('Clear', () => setState(() { currentLat = null; currentLng = null; })),
-                SizedBox(width: 8),
-                ImageIcon(AssetImage('assets/icon/calc_distance_icon.png'), size: 16, color: AppColors.textSecondary),
-                SizedBox(width: 4),
-                Text('from: ${currentLat!.toStringAsFixed(4)}, ${currentLng!.toStringAsFixed(4)}', style: AppText.dialog),
-              ])),
           Expanded(
             child: ListView.builder(
               padding: EdgeInsets.fromLTRB(6, 0, 6, 12),
