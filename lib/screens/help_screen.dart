@@ -241,29 +241,45 @@ class _HelpScreenState extends State<HelpScreen> {
       appBar: const AppHeader(screenName: 'Help'),
       backgroundColor: AppColors.scaffold,
       endDrawer: Drawer(
+        width: MediaQuery.of(context).size.width * 0.78,
+        backgroundColor: AppColors.surface,
         child: SafeArea(
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text('Contents',
-                  style: AppText.dialogSection.copyWith(fontSize: 13)),
-              const SizedBox(height: 8),
-              for (int i = 0; i < _sectionTitles.length; i++)
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(_sectionTitles[i],
-                      style: AppText.dialog.copyWith(fontSize: 13)),
-                  onTap: () => _jumpTo(i),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(12, 8, 4, 0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text('Contents', style: AppText.cardTitle),
+                    IconButton(
+                      icon: const Icon(Icons.close, size: 20),
+                      onPressed: () => Navigator.pop(context),
+                      padding: EdgeInsets.zero,
+                      constraints: const BoxConstraints(),
+                    ),
+                  ],
                 ),
+              ),
+              const Divider(height: 1, thickness: 1),
+              Expanded(
+                child: ListView(
+                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  children: [
+                    for (int i = 0; i < _sectionTitles.length; i++)
+                      ListTile(
+                        dense: true,
+                        visualDensity: const VisualDensity(horizontal: 0, vertical: -3),
+                        contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 0),
+                        title: Text(_sectionTitles[i], style: AppText.menuTileTitle),
+                        onTap: () => _jumpTo(i),
+                      ),
+                  ],
+                ),
+              ),
             ],
           ),
-        ),
-      ),
-      floatingActionButton: Builder(
-        builder: (context) => FloatingActionButton.small(
-          onPressed: () => Scaffold.of(context).openEndDrawer(),
-          tooltip: 'Contents',
-          child: const Icon(Icons.list),
         ),
       ),
       body: SingleChildScrollView(
