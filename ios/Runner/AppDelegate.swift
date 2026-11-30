@@ -590,10 +590,11 @@ func documentTypesReport() -> String {
 final class QuickActionMailbox {
   static let shared = QuickActionMailbox()
   private var pending: String?
+  private var dartReady = false
   var onAvailable: ((String) -> Void)?
 
   func store(type: String) {
-    if let onAvailable = onAvailable {
+    if dartReady, let onAvailable = onAvailable {
       onAvailable(type)
     } else {
       pending = type
@@ -601,6 +602,7 @@ final class QuickActionMailbox {
   }
 
   func takeAction() -> String? {
+    dartReady = true
     let value = pending
     pending = nil
     return value

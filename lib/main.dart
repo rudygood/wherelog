@@ -212,6 +212,7 @@ class _HomeScreenState extends State<HomeScreen>
       }
     });
     WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await _loadPendingImports();
       try {
         final pending = await _quickActionsChannel.invokeMethod<String>('takePendingAction');
         if (pending != null) _handleQuickAction(pending);
@@ -247,6 +248,7 @@ class _HomeScreenState extends State<HomeScreen>
         });
       }
     } catch (_) {}
+    _syncQuickActionImports();
   }
 
   StreamSubscription? _sharingSub;

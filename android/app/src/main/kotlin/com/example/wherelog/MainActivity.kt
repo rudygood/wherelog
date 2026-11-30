@@ -16,6 +16,7 @@ class MainActivity : FlutterActivity() {
     private val channelName = "com.wherelog/clipboard_image"
     private var pendingQuickAction: String? = null
     private var quickActionsChannel: MethodChannel? = null
+    private var quickActionsDartReady = false
 
     override fun onCreate(savedInstanceState: android.os.Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,7 +34,7 @@ class MainActivity : FlutterActivity() {
         if (data.scheme == "wherelog" && data.host == "quick") {
             val type = data.lastPathSegment ?: return
             val channel = quickActionsChannel
-            if (channel != null) {
+            if (channel != null && quickActionsDartReady) {
                 channel.invokeMethod("onAction", type)
             } else {
                 pendingQuickAction = type
@@ -66,6 +67,7 @@ class MainActivity : FlutterActivity() {
         quickActionsChannel?.setMethodCallHandler { call, result ->
             when (call.method) {
                 "takePendingAction" -> {
+                    quickActionsDartReady = true
                     val value = pendingQuickAction
                     pendingQuickAction = null
                     result.success(value)
