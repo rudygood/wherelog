@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="add_storage"
+        android:enabled="true"
+        android:icon="@android:drawable/ic_input_add"
+        android:shortcutShortLabel="@string/shortcut_add_storage_short"
+        android:shortcutLongLabel="@string/shortcut_add_storage_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="wherelog://quick/add_storage"
+            android:targetPackage="com.example.wherelog"
+            android:targetClass="com.example.wherelog.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="add_inventory"
+        android:enabled="true"
+        android:icon="@android:drawable/ic_input_add"
+        android:shortcutShortLabel="@string/shortcut_add_inventory_short"
+        android:shortcutLongLabel="@string/shortcut_add_inventory_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="wherelog://quick/add_inventory"
+            android:targetPackage="com.example.wherelog"
+            android:targetClass="com.example.wherelog.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="add_poi_gps"
+        android:enabled="true"
+        android:icon="@android:drawable/ic_menu_mylocation"
+        android:shortcutShortLabel="@string/shortcut_add_poi_short"
+        android:shortcutLongLabel="@string/shortcut_add_poi_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="wherelog://quick/add_poi_gps"
+            android:targetPackage="com.example.wherelog"
+            android:targetClass="com.example.wherelog.MainActivity" />
+    </shortcut>
+</shortcuts>

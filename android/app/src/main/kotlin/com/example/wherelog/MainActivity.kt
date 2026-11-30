@@ -6,12 +6,78 @@ import io.flutter.plugin.common.MethodChannel
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.ClipDescription
+import android.content.Intent
+import android.net.Uri
+import androidx.core.content.pm.ShortcutInfoCompat
+import androidx.core.content.pm.ShortcutManagerCompat
+import androidx.core.graphics.drawable.IconCompat
 
 class MainActivity : FlutterActivity() {
     private val channelName = "com.wherelog/clipboard_image"
+    private var pendingQuickAction: String? = null
+    private var quickActionsChannel: MethodChannel? = null
+
+    override fun onCreate(savedInstanceState: android.os.Bundle?) {
+        super.onCreate(savedInstanceState)
+        captureQuickAction(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        captureQuickAction(intent)
+    }
+
+    private fun captureQuickAction(intent: Intent?) {
+        val data: Uri = intent?.data ?: return
+        if (data.scheme == "wherelog" && data.host == "quick") {
+            val type = data.lastPathSegment ?: return
+            val channel = quickActionsChannel
+            if (channel != null) {
+                channel.invokeMethod("onAction", type)
+            } else {
+                pendingQuickAction = type
+            }
+        }
+    }
+
+    private fun setImportsShortcut(count: Int) {
+        try {
+            if (count > 0) {
+                val intent = Intent(Intent.ACTION_VIEW, Uri.parse("wherelog://quick/poi_imports"))
+                    .setClass(this, MainActivity::class.java)
+                val shortcut = ShortcutInfoCompat.Builder(this, "poi_imports")
+                    .setShortLabel("Imports")
+                    .setLongLabel(if (count == 1) "1 POI Import" else "$count POI Imports")
+                    .setIcon(IconCompat.createWithResource(this, android.R.drawable.ic_menu_upload))
+                    .setIntent(intent)
+                    .build()
+                ShortcutManagerCompat.pushDynamicShortcut(this, shortcut)
+            } else {
+                ShortcutManagerCompat.removeDynamicShortcuts(this, listOf("poi_imports"))
+            }
+        } catch (_: Exception) {
+        }
+    }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        quickActionsChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.wherelog/quick_actions")
+        quickActionsChannel?.setMethodCallHandler { call, result ->
+            when (call.method) {
+                "takePendingAction" -> {
+                    val value = pendingQuickAction
+                    pendingQuickAction = null
+                    result.success(value)
+                }
+                "setImportsCount" -> {
+                    val count = (call.arguments as? Number)?.toInt() ?: 0
+                    setImportsShortcut(count)
+                    result.success(null)
+                }
+                else -> result.notImplemented()
+            }
+        }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, channelName).setMethodCallHandler { call, result ->
             when (call.method) {
                 "hasImage" -> {

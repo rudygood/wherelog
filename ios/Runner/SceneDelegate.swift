@@ -22,7 +22,19 @@ class SceneDelegate: FlutterSceneDelegate {
     for context in connectionOptions.urlContexts {
       IncomingGpxMailbox.shared.store(url: context.url)
     }
+    if let shortcutItem = connectionOptions.shortcutItem {
+      QuickActionMailbox.shared.store(type: shortcutItem.type)
+    }
     super.scene(scene, willConnectTo: session, options: connectionOptions)
+  }
+
+  override func windowScene(
+    _ windowScene: UIWindowScene,
+    performActionFor shortcutItem: UIApplicationShortcutItem,
+    completionHandler: @escaping (Bool) -> Void
+  ) {
+    QuickActionMailbox.shared.store(type: shortcutItem.type)
+    completionHandler(true)
   }
 
   override func scene(

@@ -28,6 +28,7 @@ final class WhereLogIosBridge: NSObject, UIDocumentPickerDelegate {
   private let clipboardChannel: FlutterMethodChannel
   private let incomingGpxChannel: FlutterMethodChannel
   private let shareDiagChannel: FlutterMethodChannel
+  private let quickActionsChannel: FlutterMethodChannel
   private var directoryResult: FlutterResult?
   private var heldDirectoryURL: URL?
 
@@ -46,6 +47,10 @@ final class WhereLogIosBridge: NSObject, UIDocumentPickerDelegate {
     )
     shareDiagChannel = FlutterMethodChannel(
       name: "com.wherelog/share_diag",
+      binaryMessenger: messenger
+    )
+    quickActionsChannel = FlutterMethodChannel(
+      name: "com.wherelog/quick_actions",
       binaryMessenger: messenger
     )
     super.init()
@@ -72,6 +77,34 @@ final class WhereLogIosBridge: NSObject, UIDocumentPickerDelegate {
       default:
         result(FlutterMethodNotImplemented)
       }
+    }
+    quickActionsChannel.setMethodCallHandler { call, result in
+      switch call.method {
+      case "takePendingAction":
+        result(QuickActionMailbox.shared.takeAction())
+      case "setImportsCount":
+        let count = (call.arguments as? NSNumber)?.intValue ?? 0
+        if count > 0 {
+          let icon = UIApplicationShortcutIcon(type: .update)
+          let item = UIApplicationShortcutItem(
+            type: "poi_imports",
+            localizedTitle: "POI Imports",
+            localizedSubtitle: count == 1 ? "1 waiting" : "\(count) waiting",
+            icon: icon,
+            userInfo: nil
+          )
+          UIApplication.shared.shortcutItems = [item]
+        } else {
+          UIApplication.shared.shortcutItems = []
+        }
+        result(nil)
+      default:
+        result(FlutterMethodNotImplemented)
+      }
+    }
+    let qaChannel = quickActionsChannel
+    QuickActionMailbox.shared.onAvailable = { type in
+      qaChannel.invokeMethod("onAction", arguments: type)
     }
     let gpxChannel = incomingGpxChannel
     IncomingGpxMailbox.shared.onAvailable = { content in
@@ -548,4 +581,28 @@ func documentTypesReport() -> String {
     lines.append("- \(name) | role \(role) | rank \(rank) | types: \(content)")
   }
   return lines.joined(separator: "\n")
+}
+
+
+/// Holds a Home Screen quick-action type until Dart collects it
+/// (cold start) or forwards it live (warm start). Same mailbox
+/// pattern as the GPX inbox.
+final class QuickActionMailbox {
+  static let shared = QuickActionMailbox()
+  private var pending: String?
+  var onAvailable: ((String) -> Void)?
+
+  func store(type: String) {
+    if let onAvailable = onAvailable {
+      onAvailable(type)
+    } else {
+      pending = type
+    }
+  }
+
+  func takeAction() -> String? {
+    let value = pending
+    pending = nil
+    return value
+  }
 }

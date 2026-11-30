@@ -188,6 +188,54 @@ class _HomeScreenState extends State<HomeScreen>
       final list = _pendingImports.map((e) => e.toJson()).toList();
       await SettingsService().setPendingImports(list);
     } catch (_) {}
+    _syncQuickActionImports();
+  }
+
+  // Home Screen quick actions (build 105): three static actions
+  // (Add Storage Item, Add Inventory Item, Add POI using GPS) are
+  // declared natively; the POI Imports action is dynamic and
+  // follows the pending-import count. Native sides report taps
+  // through this channel; a cold-start tap is held natively and
+  // collected with takePendingAction.
+  static const _quickActionsChannel = MethodChannel('com.wherelog/quick_actions');
+
+  void _syncQuickActionImports() {
+    _quickActionsChannel
+        .invokeMethod('setImportsCount', _pendingImports.length)
+        .catchError((_) => null);
+  }
+
+  void _initQuickActions() {
+    _quickActionsChannel.setMethodCallHandler((call) async {
+      if (call.method == 'onAction' && call.arguments is String) {
+        _handleQuickAction(call.arguments as String);
+      }
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      try {
+        final pending = await _quickActionsChannel.invokeMethod<String>('takePendingAction');
+        if (pending != null) _handleQuickAction(pending);
+      } catch (_) {}
+      _syncQuickActionImports();
+    });
+  }
+
+  void _handleQuickAction(String type) {
+    if (!mounted) return;
+    switch (type) {
+      case 'add_storage':
+        Navigator.of(context).push(MaterialPageRoute(builder: (_) => StorageAddScreen()));
+        break;
+      case 'add_inventory':
+        Navigator.of(context).push(MaterialPageRoute(builder: (_) => InventoryAddScreen()));
+        break;
+      case 'add_poi_gps':
+        Navigator.of(context).push(MaterialPageRoute(builder: (_) => PoiAddScreen(autoCaptureGps: true)));
+        break;
+      case 'poi_imports':
+        if (_pendingImports.isNotEmpty) _openImportSheet();
+        break;
+    }
   }
 
   Future<void> _loadPendingImports() async {
@@ -590,6 +638,7 @@ class _HomeScreenState extends State<HomeScreen>
     _refreshSqlitePois();
     _loadTabOrder();
     _loadPendingImports();
+    _initQuickActions();
     _initSharing();
     _initIncomingGpx();
   }

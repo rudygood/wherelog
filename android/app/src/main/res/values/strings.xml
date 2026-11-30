@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_add_storage_short">Storage</string>
+    <string name="shortcut_add_storage_long">Add Storage Item</string>
+    <string name="shortcut_add_inventory_short">Inventory</string>
+    <string name="shortcut_add_inventory_long">Add Inventory Item</string>
+    <string name="shortcut_add_poi_short">POI GPS</string>
+    <string name="shortcut_add_poi_long">Add POI using GPS</string>
+</resources>

@@ -135,6 +135,33 @@
 	<string>WhereLog saves the GPS location of your storage items, inventory and places, so you can find them again later.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>WhereLog attaches photos from your library to storage items, inventory and places.</string>
+	<key>UIApplicationShortcutItems</key>
+	<array>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>add_storage</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>Add Storage Item</string>
+			<key>UIApplicationShortcutItemIconType</key>
+			<string>UIApplicationShortcutIconTypeAdd</string>
+		</dict>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>add_inventory</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>Add Inventory Item</string>
+			<key>UIApplicationShortcutItemIconType</key>
+			<string>UIApplicationShortcutIconTypeAdd</string>
+		</dict>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>add_poi_gps</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>Add POI using GPS</string>
+			<key>UIApplicationShortcutItemIconType</key>
+			<string>UIApplicationShortcutIconTypeLocation</string>
+		</dict>
+	</array>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

@@ -15,7 +15,7 @@ import 'package:geocoding/geocoding.dart';
 import 'map_picker_screen.dart';
 
 class PoiAddScreen extends StatefulWidget {
-  const PoiAddScreen({super.key, this.initialName, this.initialLat, this.initialLng, this.initialAddress, this.initialSource, this.initialNameIsPlaceholder = false});
+  const PoiAddScreen({super.key, this.initialName, this.initialLat, this.initialLng, this.initialAddress, this.initialSource, this.initialNameIsPlaceholder = false, this.autoCaptureGps = false});
   final String? initialName;
   final double? initialLat;
   final double? initialLng;
@@ -27,6 +27,11 @@ class PoiAddScreen extends StatefulWidget {
   /// True when [initialName] is a generated import label rather
   /// than a real name (see PoiImportData.nameIsPlaceholder).
   final bool initialNameIsPlaceholder;
+
+  /// True when opened from the Add POI using GPS quick action:
+  /// run the Device GPS capture (with its permission warnings)
+  /// as soon as the screen appears.
+  final bool autoCaptureGps;
   @override
   State<PoiAddScreen> createState() => _PoiAddScreenState();
 }
@@ -72,6 +77,9 @@ class _PoiAddScreenState extends State<PoiAddScreen> {
     _coordsSource = widget.initialSource;
     latController.addListener(_coordsEdited);
     lngController.addListener(_coordsEdited);
+    if (widget.autoCaptureGps) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => captureCurrentGps());
+    }
   }
 
   @override
