@@ -659,7 +659,7 @@ class _HomeScreenState extends State<HomeScreen>
       final initialMedia = await ReceiveSharingIntent.instance.getInitialMedia();
       ShareDiagService.logEvent('initialMedia: ${initialMedia.length} item(s)${initialMedia.isNotEmpty ? ' | first path=${initialMedia.first.path} | message=${initialMedia.first.message}' : ''}');
       if (initialMedia.isNotEmpty) {
-        await _handleSharedFile(initialMedia.first);
+        await _handleSharedFile(_pickShareItem(initialMedia));
         _consumeShare();
         await _drainSharedRejected();
       } else {
@@ -678,7 +678,7 @@ class _HomeScreenState extends State<HomeScreen>
           await _drainSharedRejected();
           return;
         }
-        await _handleSharedFile(sharedFiles.first);
+        await _handleSharedFile(_pickShareItem(sharedFiles));
         _consumeShare();
         await _drainSharedRejected();
       }, onError: (err) {
@@ -857,6 +857,22 @@ class _HomeScreenState extends State<HomeScreen>
   // whenever either value carries a URL; otherwise the first
   // non-empty value stands (Android text shares carry the content
   // in message).
+  /// Which shared item to process when a share carries several.
+  /// Google Maps addressless-pin shares arrive as two items: a
+  /// name-only text item first (empty path) and the maps link in
+  /// a later item — processing only the first item parsed the
+  /// name alone and found nothing (2026-11-30). Prefer the first
+  /// item carrying a URL in either value; otherwise keep the
+  /// first item, as before.
+  SharedMediaFile _pickShareItem(List<SharedMediaFile> items) {
+    bool carriesUrl(String? v) =>
+        v != null && (v.contains('http://') || v.contains('https://'));
+    for (final item in items) {
+      if (carriesUrl(item.path) || carriesUrl(item.message)) return item;
+    }
+    return items.first;
+  }
+
   String _sharePayload(SharedMediaFile f) {
     bool carriesUrl(String? s) =>
         s != null && (s.contains('http://') || s.contains('https://'));
