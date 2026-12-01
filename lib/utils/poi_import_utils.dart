@@ -209,6 +209,53 @@ class PoiImportUtils {
     // the place. A win by one of them flags the result so the
     // caller can refine it by geocoding the address text.
     final firstViewportPattern = queryParamPatterns.length - 3;
+
+    PoiImportData buildResult(double lat, double lng, int pi) {
+      final name = _extractName(text) ?? _extractNameFromPlaceUrl(text) ?? 'Imported from Map Link';
+      // Fix: if name is still generic but we have q= place name, use that
+      final betterName = _extractNameFromPlaceUrl(text) ?? name;
+      final resolvedName = betterName != 'Imported from Map Link' ? betterName : name;
+      return PoiImportData(
+        name: resolvedName,
+        lat: lat,
+        lng: lng,
+        // A nameless result is a bare pin: its package
+        // carries no address, so anything the extractors
+        // scrape for one is ambient page text, not the
+        // place's address. Leave it empty.
+        address: resolvedName == 'Imported from Map Link'
+            ? ''
+            : (_extractAddress(text) ?? _extractAddressFromPlaceUrl(text) ?? ''),
+        source: _originSource(text, 'Map link'),
+        nameIsPlaceholder: resolvedName == 'Imported from Map Link',
+        coordsAreViewport: pi >= firstViewportPattern,
+      );
+    }
+
+    // The resolved URL leads the combined text (see
+    // tryExpandShortLink) and is the authority on the place's
+    // coordinates: a dropped-pin link resolves to ?q=<lat>,<lng>
+    // carrying the pin itself. The pattern-major scan below
+    // would let a !3d/!4d pair buried in the preview page body
+    // outrank that q= pair — body pairs can belong to other
+    // places entirely (2026-11-30: a pin near Stanley resolved
+    // hundreds of miles away). So exact-grade patterns run
+    // against the leading URL alone first.
+    final firstToken = text.trim().split(RegExp(r'\s')).first;
+    if (firstToken.startsWith('http')) {
+      for (var pi = 0; pi < firstViewportPattern; pi++) {
+        final m = queryParamPatterns[pi].firstMatch(firstToken);
+        if (m != null) {
+          final lat = double.tryParse(m.group(1)!);
+          final lng = double.tryParse(m.group(2)!);
+          if (lat != null && lng != null && _validLatLng(lat, lng)) {
+            results.add(buildResult(lat, lng, pi));
+            return results;
+          }
+        }
+      }
+    }
+
     for (var pi = 0; pi < queryParamPatterns.length; pi++) {
       final pattern = queryParamPatterns[pi];
       final m = pattern.firstMatch(text);
@@ -216,25 +263,7 @@ class PoiImportUtils {
         final lat = double.tryParse(m.group(1)!);
         final lng = double.tryParse(m.group(2)!);
         if (lat != null && lng != null && _validLatLng(lat, lng)) {
-          final name = _extractName(text) ?? _extractNameFromPlaceUrl(text) ?? 'Imported from Map Link';
-          // Fix: if name is still generic but we have q= place name, use that
-          final betterName = _extractNameFromPlaceUrl(text) ?? name;
-          final resolvedName = betterName != 'Imported from Map Link' ? betterName : name;
-          results.add(PoiImportData(
-            name: resolvedName,
-            lat: lat,
-            lng: lng,
-            // A nameless result is a bare pin: its package
-            // carries no address, so anything the extractors
-            // scrape for one is ambient page text, not the
-            // place's address. Leave it empty.
-            address: resolvedName == 'Imported from Map Link'
-                ? ''
-                : (_extractAddress(text) ?? _extractAddressFromPlaceUrl(text) ?? ''),
-            source: _originSource(text, 'Map link'),
-            nameIsPlaceholder: resolvedName == 'Imported from Map Link',
-            coordsAreViewport: pi >= firstViewportPattern,
-          ));
+          results.add(buildResult(lat, lng, pi));
           return results;
         }
       }
