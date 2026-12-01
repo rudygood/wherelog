@@ -901,7 +901,7 @@ class _HomeScreenState extends State<HomeScreen>
     if (parsed.isNotEmpty) {
       parsed = await PoiImportUtils.refineViewportResults(parsed, contextText);
     }
-    ShareDiagService.logEvent('parsed: ${parsed.length} candidate(s)');
+    ShareDiagService.logEvent('parsed: ${parsed.length} candidate(s)${parsed.isNotEmpty ? ' | first ${parsed.first.lat},${parsed.first.lng} viewport=${parsed.first.coordsAreViewport}' : ''}');
     if (parsed.isEmpty) return;
     setState(() { _pendingImports.addAll(parsed); });
     await _savePendingImports();

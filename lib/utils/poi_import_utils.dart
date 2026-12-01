@@ -128,19 +128,33 @@ class PoiImportUtils {
 
       final client = http.Client();
       try {
-        final resp = await client.get(Uri.parse(url)).timeout(const Duration(seconds: 10));
-        // The URL the redirects land on is the prize: a resolved
-        // google.com/maps URL carries the place's own !3d/!4d pin.
-        // It leads the combined text so that, pattern for pattern,
-        // its values are found before any lookalike pair buried in
-        // the page body (which may hold other places' coordinates).
-        final finalUrl = resp.request?.url.toString() ?? '';
+        // Follow redirects by hand and keep every Location: for
+        // a dropped pin, the FIRST redirect already carries the
+        // pin itself (?q=<lat>,<lng>), while later landings and
+        // the page body can carry other places' coordinates.
+        // The locations lead the combined text, in order, so
+        // the parser's leading-URL pass sees the pin first.
+        var current = Uri.parse(url);
+        final locations = <String>[];
+        http.Response? resp;
+        for (var hop = 0; hop < 6; hop++) {
+          final req = http.Request('GET', current)..followRedirects = false;
+          final streamed = await client.send(req).timeout(const Duration(seconds: 10));
+          resp = await http.Response.fromStream(streamed);
+          final loc = resp.headers['location'];
+          if (loc == null || loc.isEmpty) break;
+          final next = current.resolve(loc);
+          locations.add(next.toString());
+          current = next;
+        }
+        final finalUrl = resp?.request?.url.toString() ?? current.toString();
         // Parse the whole body (capped only for safety): the
         // first chunk of Google's preview page holds only the
         // preview map's camera, never the place itself.
+        final body = resp?.body ?? '';
         final combined =
-            resp.body.substring(0, resp.body.length > 400000 ? 400000 : resp.body.length);
-        return '$finalUrl $combined $url $text';
+            body.substring(0, body.length > 400000 ? 400000 : body.length);
+        return '${locations.join(' ')} $finalUrl $combined $url $text';
       } finally {
         client.close();
       }
