@@ -431,40 +431,58 @@ class _HomeScreenState extends State<HomeScreen>
                       SizedBox(height: 12),
                       if (_pendingImports.isNotEmpty) ...[
                         Container(
-                          padding: EdgeInsets.all(12),
+                          padding: EdgeInsets.symmetric(vertical: 12),
                           decoration: BoxDecoration(color: AppColors.cardSelected, borderRadius: BorderRadius.circular(12)),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Row(children: [
-                                Text(_pendingImports.any((p) => !p.rejected) ? 'Ready to Import (${_pendingImports.where((p) => !p.rejected).length})' : 'Not a GPX File (${_pendingImports.length})', style: TextStyle(fontWeight: FontWeight.bold)),
+                                Text(_pendingImports.any((p) => !p.rejected) ? 'Pending Imports (${_pendingImports.where((p) => !p.rejected).length})' : 'Not a GPX File (${_pendingImports.length})', style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold)),
                                 Spacer(),
-                                TextButton(onPressed: () async { setState(() => _pendingImports.clear()); await _savePendingImports(); setSheetState((){}); Navigator.pop(ctx); }, child: Text('Clear All')),
+                                OutlinedButton(
+                                  onPressed: () async { setState(() => _pendingImports.clear()); await _savePendingImports(); setSheetState((){}); Navigator.pop(ctx); },
+                                  style: OutlinedButton.styleFrom(shape: StadiumBorder(), minimumSize: Size(0, 28), padding: EdgeInsets.symmetric(horizontal: 14), tapTargetSize: MaterialTapTargetSize.shrinkWrap),
+                                  child: Text('Clear All', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
+                                ),
                               ]),
                               SizedBox(height: 8),
-                              Text(_pendingImports.any((p) => !p.rejected) ? 'Tap to import - stays until saved' : 'Only Delete is available', style: TextStyle(fontSize: 11, color: AppColors.textSecondary, fontStyle: FontStyle.italic)),
+                              Text(_pendingImports.any((p) => !p.rejected) ? 'Entries stay in queue until discarded or successfully added.' : 'Only Discard is available', style: TextStyle(fontSize: 11, color: AppColors.textSecondary, fontStyle: FontStyle.italic)),
                               SizedBox(height: 8),
                               ..._pendingImports.asMap().entries.map((entry) {
                                 final idx = entry.key;
                                 final p = entry.value;
                                 return Card(
-                                  margin: EdgeInsets.only(bottom: 6),
-                                  child: ListTile(
-                                    dense: true,
-                                    leading: p.rejected ? Icon(Icons.error_outline, color: AppColors.alert) : Icon(Icons.place, color: AppColors.alert),
-                                    title: Text(p.name, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600), overflow: TextOverflow.ellipsis),
-                                    subtitle: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        if (p.address.isNotEmpty) Text(p.address, style: TextStyle(fontSize: 11, color: AppColors.textSecondary), maxLines: 2, overflow: TextOverflow.ellipsis),
-                                        if (!p.rejected) Text('${p.lat.toStringAsFixed(5)}, ${p.lng.toStringAsFixed(5)} • ${p.source}', style: TextStyle(fontSize: 10, color: AppColors.textSecondary)),
-                                      ],
-                                    ),
-                                    trailing: Row(mainAxisSize: MainAxisSize.min, children: [
-                                      if (!p.rejected) IconButton(icon: Icon(Icons.check_circle, color: AppColors.success), tooltip: 'Import this', onPressed: () { Navigator.pop(ctx); _processImportAt(idx); }),
-                                      IconButton(icon: Icon(Icons.close, size: 18), tooltip: 'Remove', onPressed: () async { setState(() => _pendingImports.removeAt(idx)); await _savePendingImports(); setSheetState((){}); if (_pendingImports.isEmpty) Navigator.pop(ctx); }),
-                                    ]),
+                                  margin: EdgeInsets.fromLTRB(6, 0, 6, 6),
+                                  child: InkWell(
                                     onTap: p.rejected ? null : () { Navigator.pop(ctx); _processImportAt(idx); },
+                                    child: Padding(
+                                      padding: EdgeInsets.fromLTRB(6, 8, 6, 8),
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Text(p.name, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600), overflow: TextOverflow.ellipsis),
+                                          if (p.address.isNotEmpty) Text(p.address, style: TextStyle(fontSize: 11, color: AppColors.textSecondary), maxLines: 2, overflow: TextOverflow.ellipsis),
+                                          if (!p.rejected) Text('${p.lat.toStringAsFixed(5)}, ${p.lng.toStringAsFixed(5)} • ${p.source}', style: TextStyle(fontSize: 10, color: AppColors.textSecondary)),
+                                          SizedBox(height: 6),
+                                          Row(mainAxisAlignment: MainAxisAlignment.end, children: [
+                                            OutlinedButton(
+                                              onPressed: () async { setState(() => _pendingImports.removeAt(idx)); await _savePendingImports(); setSheetState((){}); if (_pendingImports.isEmpty) Navigator.pop(ctx); },
+                                              style: OutlinedButton.styleFrom(shape: StadiumBorder(), minimumSize: Size(0, 28), padding: EdgeInsets.symmetric(horizontal: 14), tapTargetSize: MaterialTapTargetSize.shrinkWrap),
+                                              child: Text('Discard', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
+                                            ),
+                                            if (!p.rejected) ...[
+                                              SizedBox(width: 8),
+                                              ElevatedButton.icon(
+                                                onPressed: () { Navigator.pop(ctx); _processImportAt(idx); },
+                                                icon: Icon(Icons.add, size: 16),
+                                                label: Text('Add', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
+                                                style: ElevatedButton.styleFrom(backgroundColor: AppColors.buttonBg, foregroundColor: AppColors.white, shape: StadiumBorder(), minimumSize: Size(0, 28), padding: EdgeInsets.symmetric(horizontal: 14), tapTargetSize: MaterialTapTargetSize.shrinkWrap),
+                                              ),
+                                            ],
+                                          ]),
+                                        ],
+                                      ),
+                                    ),
                                   ),
                                 );
                               }),
@@ -659,7 +677,7 @@ class _HomeScreenState extends State<HomeScreen>
       final initialMedia = await ReceiveSharingIntent.instance.getInitialMedia();
       ShareDiagService.logEvent('initialMedia: ${initialMedia.length} item(s)${initialMedia.isNotEmpty ? ' | first path=${initialMedia.first.path} | message=${initialMedia.first.message}' : ''}');
       if (initialMedia.isNotEmpty) {
-        await _handleSharedFile(_pickShareItem(initialMedia));
+        await _handleSharedFile(_pickShareItem(initialMedia), label: _shareLabel(initialMedia));
         _consumeShare();
         await _drainSharedRejected();
       } else {
@@ -678,7 +696,7 @@ class _HomeScreenState extends State<HomeScreen>
           await _drainSharedRejected();
           return;
         }
-        await _handleSharedFile(_pickShareItem(sharedFiles));
+        await _handleSharedFile(_pickShareItem(sharedFiles), label: _shareLabel(sharedFiles));
         _consumeShare();
         await _drainSharedRejected();
       }, onError: (err) {
@@ -695,7 +713,7 @@ class _HomeScreenState extends State<HomeScreen>
   /// XML is parsed as GPX, a .gpx holding anything else is a
   /// rejected entry. Maps URLs still go to the normal share
   /// parser, untouched.
-  Future<void> _handleSharedFile(SharedMediaFile first) async {
+  Future<void> _handleSharedFile(SharedMediaFile first, {String? label}) async {
     final fsPath = _localFileSystemPath(first.path);
     if (fsPath != null) {
       ShareDiagService.logEvent('file path: ${first.path}');
@@ -733,7 +751,7 @@ class _HomeScreenState extends State<HomeScreen>
       await _drainSharedGpxInbox(queue: false);
       return;
     }
-    await _handleIncomingShare(text);
+    await _handleIncomingShare(text, label: label);
   }
 
   /// A plugin path that names a file on disk, as a filesystem
@@ -864,6 +882,23 @@ class _HomeScreenState extends State<HomeScreen>
   /// name alone and found nothing (2026-11-30). Prefer the first
   /// item carrying a URL in either value; otherwise keep the
   /// first item, as before.
+  /// The label the sharer typed for the place, when the share
+  /// carries one: a non-empty message that is not itself a
+  /// link. Google Maps asks for this label on a dropped pin
+  /// and sends it as its own text item; Apple Maps sends it
+  /// the same way or in the link's q= value (which the parser
+  /// already reads). Users expect the label to become the
+  /// item name, so it rides along with the picked item.
+  String? _shareLabel(List<SharedMediaFile> items) {
+    bool carriesUrl(String? v) =>
+        v != null && (v.contains('http://') || v.contains('https://'));
+    for (final item in items) {
+      final m = item.message?.trim();
+      if (m != null && m.isNotEmpty && !carriesUrl(m)) return m;
+    }
+    return null;
+  }
+
   SharedMediaFile _pickShareItem(List<SharedMediaFile> items) {
     bool carriesUrl(String? v) =>
         v != null && (v.contains('http://') || v.contains('https://'));
@@ -883,7 +918,7 @@ class _HomeScreenState extends State<HomeScreen>
     return f.path;
   }
 
-  Future<void> _handleIncomingShare(String text) async {
+  Future<void> _handleIncomingShare(String text, {String? label}) async {
     ShareDiagService.logEvent('handleIncomingShare: ${text.length > 80 ? text.substring(0, 80) : text}');
     var contextText = text;
     var parsed = PoiImportUtils.parseSharedText(text);
@@ -900,6 +935,20 @@ class _HomeScreenState extends State<HomeScreen>
     }
     if (parsed.isNotEmpty) {
       parsed = await PoiImportUtils.refineViewportResults(parsed, contextText);
+    }
+    if (label != null && parsed.isNotEmpty) {
+      parsed = parsed
+          .map((r) => PoiImportData(
+                name: label,
+                lat: r.lat,
+                lng: r.lng,
+                address: r.address,
+                source: r.source,
+                nameIsPlaceholder: false,
+                rejected: r.rejected,
+                coordsAreViewport: r.coordsAreViewport,
+              ))
+          .toList();
     }
     ShareDiagService.logEvent('parsed: ${parsed.length} candidate(s)${parsed.isNotEmpty ? ' | first ${parsed.first.lat},${parsed.first.lng} viewport=${parsed.first.coordsAreViewport}' : ''}');
     if (parsed.isEmpty) return;

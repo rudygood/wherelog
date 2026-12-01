@@ -1637,7 +1637,7 @@ class PoiImportDialogMock extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    const Text('Ready to Import (2)',
+                    const Text('Pending Imports (2)',
                         style: TextStyle(
                             fontWeight: FontWeight.bold, color: _kInk)),
                     const Spacer(),
