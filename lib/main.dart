@@ -461,12 +461,10 @@ class _HomeScreenState extends State<HomeScreen>
                                       child: Column(
                                         crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
-                                          if (!p.rejected) Text.rich(TextSpan(children: [
-                                            TextSpan(text: '${p.lat.toStringAsFixed(5)}, ${p.lng.toStringAsFixed(5)}', style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
-                                            TextSpan(text: ' • ${p.source}', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
-                                          ])),
+                                          if (!p.rejected) Text('${p.lat.toStringAsFixed(5)}, ${p.lng.toStringAsFixed(5)}', style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
                                           Text(p.name, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600), overflow: TextOverflow.ellipsis),
                                           if (p.address.isNotEmpty) Text(p.address, style: TextStyle(fontSize: 11, color: AppColors.textSecondary), maxLines: 2, overflow: TextOverflow.ellipsis),
+                                          if (!p.rejected) Text(p.source, style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
                                           SizedBox(height: 6),
                                           Row(mainAxisAlignment: MainAxisAlignment.end, children: [
                                             OutlinedButton(
