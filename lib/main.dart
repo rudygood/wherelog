@@ -421,6 +421,7 @@ class _HomeScreenState extends State<HomeScreen>
   Future<void> _openImportSheet() async {
     await showModalTopSheet(
       context: context,
+      contentHorizontalPadding: 6,
       builder: (ctx, setSheetState) {
         return SingleChildScrollView(
           child: Column(
@@ -437,12 +438,12 @@ class _HomeScreenState extends State<HomeScreen>
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Row(children: [
-                                Text(_pendingImports.any((p) => !p.rejected) ? 'Pending Imports (${_pendingImports.where((p) => !p.rejected).length})' : 'Not a GPX File (${_pendingImports.length})', style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold)),
+                                Text(_pendingImports.any((p) => !p.rejected) ? 'Pending Imports (${_pendingImports.where((p) => !p.rejected).length})' : 'Not a GPX File (${_pendingImports.length})', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
                                 Spacer(),
                                 OutlinedButton(
                                   onPressed: () async { setState(() => _pendingImports.clear()); await _savePendingImports(); setSheetState((){}); Navigator.pop(ctx); },
-                                  style: OutlinedButton.styleFrom(shape: StadiumBorder(), minimumSize: Size(0, 28), padding: EdgeInsets.symmetric(horizontal: 14), tapTargetSize: MaterialTapTargetSize.shrinkWrap),
-                                  child: Text('Clear All', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
+                                  style: OutlinedButton.styleFrom(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.button)), minimumSize: Size(0, 28), padding: EdgeInsets.symmetric(horizontal: 10), tapTargetSize: MaterialTapTargetSize.shrinkWrap),
+                                  child: Text('Clear All', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700)),
                                 ),
                               ]),
                               SizedBox(height: 8),
@@ -452,7 +453,7 @@ class _HomeScreenState extends State<HomeScreen>
                                 final idx = entry.key;
                                 final p = entry.value;
                                 return Card(
-                                  margin: EdgeInsets.fromLTRB(6, 0, 6, 6),
+                                  margin: EdgeInsets.only(bottom: 6),
                                   child: InkWell(
                                     onTap: p.rejected ? null : () { Navigator.pop(ctx); _processImportAt(idx); },
                                     child: Padding(
@@ -460,23 +461,26 @@ class _HomeScreenState extends State<HomeScreen>
                                       child: Column(
                                         crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
+                                          if (!p.rejected) Text.rich(TextSpan(children: [
+                                            TextSpan(text: '${p.lat.toStringAsFixed(5)}, ${p.lng.toStringAsFixed(5)}', style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+                                            TextSpan(text: ' • ${p.source}', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                                          ])),
                                           Text(p.name, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600), overflow: TextOverflow.ellipsis),
                                           if (p.address.isNotEmpty) Text(p.address, style: TextStyle(fontSize: 11, color: AppColors.textSecondary), maxLines: 2, overflow: TextOverflow.ellipsis),
-                                          if (!p.rejected) Text('${p.lat.toStringAsFixed(5)}, ${p.lng.toStringAsFixed(5)} • ${p.source}', style: TextStyle(fontSize: 10, color: AppColors.textSecondary)),
                                           SizedBox(height: 6),
                                           Row(mainAxisAlignment: MainAxisAlignment.end, children: [
                                             OutlinedButton(
                                               onPressed: () async { setState(() => _pendingImports.removeAt(idx)); await _savePendingImports(); setSheetState((){}); if (_pendingImports.isEmpty) Navigator.pop(ctx); },
-                                              style: OutlinedButton.styleFrom(shape: StadiumBorder(), minimumSize: Size(0, 28), padding: EdgeInsets.symmetric(horizontal: 14), tapTargetSize: MaterialTapTargetSize.shrinkWrap),
-                                              child: Text('Discard', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
+                                              style: OutlinedButton.styleFrom(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.button)), minimumSize: Size(0, 28), padding: EdgeInsets.symmetric(horizontal: 10), tapTargetSize: MaterialTapTargetSize.shrinkWrap),
+                                              child: Text('Discard', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700)),
                                             ),
                                             if (!p.rejected) ...[
                                               SizedBox(width: 8),
                                               ElevatedButton.icon(
                                                 onPressed: () { Navigator.pop(ctx); _processImportAt(idx); },
                                                 icon: Icon(Icons.add, size: 16),
-                                                label: Text('Add', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
-                                                style: ElevatedButton.styleFrom(backgroundColor: AppColors.buttonBg, foregroundColor: AppColors.white, shape: StadiumBorder(), minimumSize: Size(0, 28), padding: EdgeInsets.symmetric(horizontal: 14), tapTargetSize: MaterialTapTargetSize.shrinkWrap),
+                                                label: Text('Add', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700)),
+                                                style: ElevatedButton.styleFrom(backgroundColor: AppColors.buttonBg, foregroundColor: AppColors.white, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.button)), minimumSize: Size(0, 28), padding: EdgeInsets.symmetric(horizontal: 10), tapTargetSize: MaterialTapTargetSize.shrinkWrap),
                                               ),
                                             ],
                                           ]),

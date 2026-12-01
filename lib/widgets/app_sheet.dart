@@ -16,6 +16,7 @@ Future<T?> showModalTopSheet<T>({
   double borderRadius = 16,
   double? maxWidth,
   Color? backgroundColor,
+  double contentHorizontalPadding = 20,
 }) {
   return showGeneralDialog<T>(
     context: context,
@@ -53,7 +54,7 @@ Future<T?> showModalTopSheet<T>({
             child: StatefulBuilder(
               builder: (ctx2, setModal) {
                 return Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
+                  padding: EdgeInsets.fromLTRB(contentHorizontalPadding, 12, contentHorizontalPadding, 20),
                   child: builder(ctx2, setModal),
                 );
               },
