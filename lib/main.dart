@@ -926,7 +926,7 @@ class _HomeScreenState extends State<HomeScreen>
     var parsed = PoiImportUtils.parseSharedText(text);
     if (parsed.isEmpty) {
       final lower = text.toLowerCase();
-      if (lower.contains('goo.gl') || lower.contains('maps.app.goo.gl') || lower.contains('maps.apple')) {
+      if (lower.contains('goo.gl') || lower.contains('maps.app.goo.gl') || lower.contains('maps.apple') || lower.contains('waze.com/ul')) {
         final expanded = await PoiImportUtils.tryExpandShortLink(text);
         contextText = expanded;
         parsed = PoiImportUtils.parseSharedText(expanded);

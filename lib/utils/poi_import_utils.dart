@@ -123,7 +123,8 @@ class PoiImportUtils {
       url = url.replaceAll(RegExp(r'[\).,]+$'), '');
       final isShort = url.contains('goo.gl') ||
           url.contains('maps.app.goo.gl') ||
-          url.contains('maps.apple');
+          url.contains('maps.apple') ||
+          url.contains('waze.com/ul');
       if (!isShort) return text;
 
       final client = http.Client();
@@ -209,6 +210,10 @@ class PoiImportUtils {
       RegExp(r'[?&]daddr=(-?\d+\.\d+)[,\s%2C]+(-?\d+\.\d+)', caseSensitive: false),
       RegExp(r'[?&]q=(-?\d+\.\d+)[,\s%2C]+(-?\d+\.\d+)', caseSensitive: false),
       RegExp(r'[?&]ll=(-?\d+\.\d+)[,\s%2C]+(-?\d+\.\d+)', caseSensitive: false),
+      // Waze's destination form: ?to=ll.<lat>,<lng> — the pin
+      // itself, carried in a later redirect of a waze.com/ul
+      // short link (traced 2026-12-02).
+      RegExp(r'[?&]to=ll\.(-?\d+\.\d+)[,\s%2C]+(-?\d+\.\d+)', caseSensitive: false),
       RegExp(r'[?&]coordinate=(-?\d+\.\d+)[,\s%2C]+(-?\d+\.\d+)', caseSensitive: false),
       // A JSON place object's own coordinates.
       RegExp(r'"lat":\s*(-?\d+\.\d+)\s*,\s*"lng":\s*(-?\d+\.\d+)'),
@@ -758,7 +763,7 @@ class PoiImportUtils {
         // Same courtesy the share-sheet path gets: a pasted short
         // link is expanded and parsed again before giving up.
         final lower = text.toLowerCase();
-        if (lower.contains('goo.gl') || lower.contains('maps.app.goo.gl')) {
+        if (lower.contains('goo.gl') || lower.contains('maps.app.goo.gl') || lower.contains('waze.com/ul')) {
           final expanded = await tryExpandShortLink(text);
           contextText = expanded;
           results = parseSharedText(expanded);
