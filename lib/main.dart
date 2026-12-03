@@ -952,6 +952,21 @@ class _HomeScreenState extends State<HomeScreen>
               ))
           .toList();
     }
+    final wazeAddress = PoiImportUtils.extractWazeAddress(text);
+    if (wazeAddress != null && parsed.isNotEmpty) {
+      parsed = parsed
+          .map((r) => PoiImportData(
+                name: r.name,
+                lat: r.lat,
+                lng: r.lng,
+                address: wazeAddress,
+                source: r.source,
+                nameIsPlaceholder: r.nameIsPlaceholder,
+                rejected: r.rejected,
+                coordsAreViewport: r.coordsAreViewport,
+              ))
+          .toList();
+    }
     ShareDiagService.logEvent('parsed: ${parsed.length} candidate(s)${parsed.isNotEmpty ? ' | first ${parsed.first.lat},${parsed.first.lng} viewport=${parsed.first.coordsAreViewport}' : ''}');
     if (parsed.isEmpty) return;
     setState(() { _pendingImports.addAll(parsed); });

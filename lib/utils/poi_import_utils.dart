@@ -253,7 +253,7 @@ class PoiImportUtils {
         address: resolvedName == 'Imported from Map Link'
             ? ''
             : _originSource(text, 'Map link') == 'Waze link'
-                ? (_extractWazeAddress(text) ?? '')
+                ? ''
                 : (_extractAddress(text) ?? _extractAddressFromPlaceUrl(text) ?? ''),
         source: _originSource(text, 'Map link'),
         nameIsPlaceholder: resolvedName == 'Imported from Map Link',
@@ -355,11 +355,26 @@ class PoiImportUtils {
   /// "drive to" and the link. Accepted only with a comma (a
   /// street-and-city address); a dropped pin's nearest-range
   /// text has none and is not the place's address.
-  static String? _extractWazeAddress(String text) {
+  static String? extractWazeAddress(String text) {
+    // [text] must be the share's OWN text, never the expanded
+    // text: the Waze page body is one minified line holding
+    // several "drive to" strings, and a search across the
+    // combined text captures from the first of those to the
+    // share's link — a 43,000-character script chunk on the
+    // 2026-12-02 Exxon share. Callers apply this to the
+    // original share text after parsing the expansion.
     final m = RegExp(r'drive to\s+(.+?):\s*https?://', caseSensitive: false).firstMatch(text);
     if (m == null) return null;
     final candidate = m.group(1)!.trim();
-    if (candidate.isEmpty || !candidate.contains(',')) return null;
+    if (candidate.isEmpty || candidate.length > 120) return null;
+    if (candidate.contains('{') || candidate.contains('}') || candidate.contains('<')) return null;
+    // A dropped pin's nearest-range text ("198 - 269 Young
+    // Dr") is not the place's address.
+    if (RegExp(r'^\d+\s*-\s*\d+').hasMatch(candidate)) return null;
+    // Accept a street-and-city address, or a numbered street
+    // address stated without its city; a bare place name
+    // ("drive to Stanley") is not an address.
+    if (!candidate.contains(',') && !RegExp(r'^\d+\s+\S').hasMatch(candidate)) return null;
     return candidate;
   }
 
@@ -799,6 +814,21 @@ class PoiImportUtils {
       }
       if (results.isNotEmpty) {
         results = await refineViewportResults(results, contextText);
+      }
+      final wazeAddress = extractWazeAddress(text);
+      if (wazeAddress != null && results.isNotEmpty) {
+        results = results
+            .map((r) => PoiImportData(
+                  name: r.name,
+                  lat: r.lat,
+                  lng: r.lng,
+                  address: wazeAddress,
+                  source: r.source,
+                  nameIsPlaceholder: r.nameIsPlaceholder,
+                  rejected: r.rejected,
+                  coordsAreViewport: r.coordsAreViewport,
+                ))
+            .toList();
       }
       return results;
     } catch (e) {
