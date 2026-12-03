@@ -242,7 +242,13 @@ class PoiImportUtils {
         // carries no address, so anything the extractors
         // scrape for one is ambient page text, not the
         // place's address. Leave it empty.
-        address: resolvedName == 'Imported from Map Link'
+        // A Waze pin carries no address of its own, and the
+        // expanded Waze page body is script text — scraping it
+        // for an address produced a Google Tag Manager snippet
+        // in the address field (2026-12-02). Waze results keep
+        // the address empty; the verify map is the authority.
+        address: resolvedName == 'Imported from Map Link' ||
+                _originSource(text, 'Map link') == 'Waze link'
             ? ''
             : (_extractAddress(text) ?? _extractAddressFromPlaceUrl(text) ?? ''),
         source: _originSource(text, 'Map link'),
@@ -350,6 +356,9 @@ class PoiImportUtils {
       for (int i = 1; i < lines.length && i <= 4; i++) {
         final line = lines[i];
         if (line.contains('http') || line.contains('geo:')) continue;
+        // Script text from an expanded page body is never an
+        // address, however comma-and-digit-rich it looks.
+        if (line.contains('{') || line.contains('}') || line.contains('gtm.start') || line.contains('dataLayer')) continue;
         if (_latLngRegex.hasMatch(line)) continue;
         if (line.length > 8 && line.length < 250) {
           if (line.contains(',')) {
