@@ -245,12 +245,16 @@ class PoiImportUtils {
         // A Waze pin carries no address of its own, and the
         // expanded Waze page body is script text — scraping it
         // for an address produced a Google Tag Manager snippet
-        // in the address field (2026-12-02). Waze results keep
-        // the address empty; the verify map is the authority.
-        address: resolvedName == 'Imported from Map Link' ||
-                _originSource(text, 'Map link') == 'Waze link'
+        // in the address field (2026-12-02). The one address a
+        // Waze share does carry sits in its own text ("Use Waze
+        // to drive to 244 W Main St, Stanley: <link>"); a pin
+        // drop's nearest-range text ("198 - 269 Young Dr") has
+        // no city and stays empty.
+        address: resolvedName == 'Imported from Map Link'
             ? ''
-            : (_extractAddress(text) ?? _extractAddressFromPlaceUrl(text) ?? ''),
+            : _originSource(text, 'Map link') == 'Waze link'
+                ? (_extractWazeAddress(text) ?? '')
+                : (_extractAddress(text) ?? _extractAddressFromPlaceUrl(text) ?? ''),
         source: _originSource(text, 'Map link'),
         nameIsPlaceholder: resolvedName == 'Imported from Map Link',
         coordsAreViewport: pi >= firstViewportPattern,
@@ -345,6 +349,18 @@ class PoiImportUtils {
     final fromUrl = _extractNameFromPlaceUrl(text);
     if (fromUrl != null) return fromUrl;
     return null;
+  }
+
+  /// The address a Waze share states in its own text, between
+  /// "drive to" and the link. Accepted only with a comma (a
+  /// street-and-city address); a dropped pin's nearest-range
+  /// text has none and is not the place's address.
+  static String? _extractWazeAddress(String text) {
+    final m = RegExp(r'drive to\s+(.+?):\s*https?://', caseSensitive: false).firstMatch(text);
+    if (m == null) return null;
+    final candidate = m.group(1)!.trim();
+    if (candidate.isEmpty || !candidate.contains(',')) return null;
+    return candidate;
   }
 
   static String? _extractAddress(String text) {
